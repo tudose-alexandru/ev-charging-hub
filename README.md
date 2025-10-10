@@ -1,6 +1,6 @@
 # Proiect VVSS - EV Charging hub
 
-Team:
+Echipă:
 - Priboi Andrei (andreiprb)
 - Tișcă Laurențiu-Ștefan (Lau-Tisca)
 - Tudose Alexandru-Vasile (Chewdoughsay)
