@@ -2,6 +2,6 @@
 
 Echipă:
 - Iosif Alexandru-Cristian (Iofise)
-- Palaghia Andrei (...)
+- Palaghia Andrei (PalaESef)
 - Priboi Andrei (andreiprb)
 - Tudose Alexandru-Vasile (Chewdoughsay)
