@@ -1,7 +1,7 @@
 # Proiect VVSS - EV Charging hub
 
 Echipă:
+- Iosif Alexandru-Cristian (Iofise)
+- Palaghia Andrei (...)
 - Priboi Andrei (andreiprb)
-- Tișcă Laurențiu-Ștefan (Lau-Tisca)
 - Tudose Alexandru-Vasile (Chewdoughsay)
-- Vicaș Antonio-Samir (antoniov15)
