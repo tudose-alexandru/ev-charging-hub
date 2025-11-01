@@ -1,4 +1,4 @@
-# Proiect VVSS - EV Charging hub
+# VVSS - EV Charging hub
 
 Echipă:
 - Iosif Alexandru-Cristian (Iofise)
