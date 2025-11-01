@@ -1,7 +1,6 @@
-# VVSS - EV Charging hub
+# TW - EV Charging hub
 
 Echipă:
 - Iosif Alexandru-Cristian (Iofise)
-- Palaghia Andrei (PalaESef)
 - Priboi Andrei (andreiprb)
 - Tudose Alexandru-Vasile (Chewdoughsay)
