@@ -4,8 +4,6 @@
 -- ============================================================
 
 -- Drop all tables (cascade to remove dependencies)
-DROP TABLE IF EXISTS idempotency_key CASCADE;
-DROP TABLE IF EXISTS outbox CASCADE;
 DROP TABLE IF EXISTS payment_attempt CASCADE;
 DROP TABLE IF EXISTS invoice_line CASCADE;
 DROP TABLE IF EXISTS invoice CASCADE;
@@ -33,7 +31,7 @@ CREATE TABLE session (
                          started_at TIMESTAMPTZ,
                          ended_at TIMESTAMPTZ,
                          status VARCHAR(20) NOT NULL,
-                         created_at TIMESTAMPTZ NOT NULL,
+                         created_at TIMESTAMPTZ NOT NULL
 );
 
 -- ============================================================
@@ -46,7 +44,7 @@ CREATE TABLE invoice (
                          currency VARCHAR(10) NOT NULL,
                          status VARCHAR(20) NOT NULL,
                          created_at TIMESTAMPTZ NOT NULL,
-                         paid_at TIMESTAMPTZ,
+                         paid_at TIMESTAMPTZ
 );
 
 -- ============================================================
@@ -75,26 +73,6 @@ CREATE TABLE payment_attempt (
 );
 
 -- ============================================================
--- Outbox for event-driven communication
--- ============================================================
-CREATE TABLE outbox (
-                        id BIGSERIAL PRIMARY KEY,
-                        type VARCHAR(100) NOT NULL,
-                        payload TEXT NOT NULL,
-                        created_at TIMESTAMPTZ NOT NULL,
-                        published_at TIMESTAMPTZ
-);
-
--- ============================================================
--- Idempotency keys for safe retries
--- ============================================================
-CREATE TABLE idempotency_key (
-                                 key VARCHAR(128) PRIMARY KEY,
-                                 response TEXT NOT NULL,
-                                 created_at TIMESTAMPTZ NOT NULL
-);
-
--- ============================================================
 -- Enumerations stored as VARCHAR in tables:
 -- SessionStatus:  'OPEN', 'CLOSED'
 -- InvoiceStatus:  'OPEN', 'PAID', 'VOID'
@@ -105,4 +83,3 @@ CREATE TABLE idempotency_key (
 CREATE INDEX idx_session_status ON session(status);
 CREATE INDEX idx_invoice_status ON invoice(status);
 CREATE INDEX idx_payment_status ON payment_attempt(status);
-CREATE INDEX idx_outbox_type ON outbox(type);

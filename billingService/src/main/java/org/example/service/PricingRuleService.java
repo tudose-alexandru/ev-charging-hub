@@ -37,4 +37,12 @@ public class PricingRuleService implements IPricingRuleService {
                         new IllegalArgumentException("Pricing rule not found for connectorType=" + connectorType + " and hour=" + hour));
         return rule.getPricePerKwh();
     }
+
+    @Override
+    public void delete(Long id) {
+        // Use orElseThrow to align with the pattern used elsewhere
+        repository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Pricing rule not found with id: " + id));
+        repository.deleteById(id);
+    }
 }

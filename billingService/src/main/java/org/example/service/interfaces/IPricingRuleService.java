@@ -11,4 +11,6 @@ public interface IPricingRuleService {
     PricingRule update(Long id, String connectorType, short hour, java.math.BigDecimal pricePerKwh);
 
     BigDecimal getPrice(String connectorType, short hour);
+
+    void delete(Long id);
 }
