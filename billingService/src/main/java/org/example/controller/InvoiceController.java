@@ -1,6 +1,7 @@
 package org.example.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.example.dto.InvoiceCreateDTO;
 import org.example.entity.Invoice;
 import org.example.entity.PaymentAttempt;
 import org.example.service.interfaces.IInvoiceService;
@@ -8,7 +9,6 @@ import org.example.service.interfaces.IPaymentService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -32,7 +32,7 @@ public class InvoiceController {
     @PostMapping("/{id}/pay")
     public ResponseEntity<PaymentAttempt> pay(
             @PathVariable Long id,
-            @RequestBody PayInvoiceRequest request
+            @RequestBody InvoiceCreateDTO request
     ) {
         PaymentAttempt attempt = paymentService.payInvoice(
                 id,
@@ -43,10 +43,4 @@ public class InvoiceController {
 
         return ResponseEntity.ok(attempt);
     }
-
-    public record PayInvoiceRequest(
-            BigDecimal amount,
-            String provider,
-            String payload
-    ) {}
 }

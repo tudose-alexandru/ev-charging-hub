@@ -1,13 +1,14 @@
 package org.example.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.example.dto.SessionCloseDTO;
+import org.example.dto.SessionCreateDTO;
 import org.example.entity.Session;
 import org.example.service.interfaces.IInvoiceService;
 import org.example.service.interfaces.ISessionService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 
 @RestController
@@ -19,21 +20,20 @@ public class SessionController {
     private final IInvoiceService invoiceService;
 
     @PostMapping("/open")
-    public ResponseEntity<Session> openSession(@RequestBody OpenSessionRequest request) {
+    public ResponseEntity<Session> openSession(@RequestBody SessionCreateDTO request) {
         Session s = new Session();
         s.setReservationId(request.reservationId());
         s.setConnectorId(request.connectorId());
-        s.setStartedAt(request.startedAt() != null ? request.startedAt() : OffsetDateTime.now());
+        s.setStartedAt(OffsetDateTime.now());
 
         Session saved = sessionService.openSession(s);
         return ResponseEntity.ok(saved);
     }
 
-    // în document scria "CloseSessionAndBill", deci facturăm aici
     @PostMapping("/close")
-    public ResponseEntity<?> closeAndBill(@RequestBody CloseSessionRequest request) {
+    public ResponseEntity<?> closeAndBill(@RequestBody SessionCloseDTO request) {
         Session closed = sessionService.closeSession(
-                request.sessionId(),
+                request.id(),
                 request.kwh(),
                 request.endedAt()
         );
@@ -42,17 +42,4 @@ public class SessionController {
 
         return ResponseEntity.ok(invoice);
     }
-
-    // DTO-uri simple în același fișier (Java 17+)
-    public record OpenSessionRequest(
-            Long reservationId,
-            Long connectorId,
-            OffsetDateTime startedAt
-    ) {}
-
-    public record CloseSessionRequest(
-            Long sessionId,
-            BigDecimal kwh,
-            OffsetDateTime endedAt
-    ) {}
 }

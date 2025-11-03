@@ -15,6 +15,5 @@ public record InvoiceDTO(
         InvoiceStatus status,
         OffsetDateTime createdAt,
         OffsetDateTime endedAt,
-        Long version,
         List<InvoiceLineDTO> lines
 ) { }

@@ -1,12 +1,11 @@
 package org.example.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.example.dto.PricingRuleCreateDTO;
 import org.example.entity.PricingRule;
 import org.example.service.PricingRuleService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-
-import java.math.BigDecimal;
 
 @RestController
 @RequestMapping("/pricing-rules")
@@ -17,7 +16,7 @@ public class PricingController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public PricingRule create(@RequestBody CreatePricingRuleRequest request) {
+    public PricingRule create(@RequestBody PricingRuleCreateDTO request) {
         PricingRule rule = new PricingRule();
         rule.setConnectorType(request.connectorType());
         rule.setHour(request.hour());
@@ -26,7 +25,7 @@ public class PricingController {
     }
 
     @PutMapping("/{id}")
-    public PricingRule update(@PathVariable Long id, @RequestBody UpdatePricingRuleRequest request) {
+    public PricingRule update(@PathVariable Long id, @RequestBody PricingRuleCreateDTO request) {
         return pricingRuleService.update(
                 id,
                 request.connectorType(),
@@ -36,7 +35,7 @@ public class PricingController {
     }
 
     @PatchMapping("/{id}")
-    public PricingRule patch(@PathVariable Long id, @RequestBody UpdatePricingRuleRequest request) {
+    public PricingRule patch(@PathVariable Long id, @RequestBody PricingRuleCreateDTO request) {
         return pricingRuleService.update(
                 id,
                 request.connectorType(),
@@ -50,16 +49,4 @@ public class PricingController {
     public void delete(@PathVariable Long id) {
         pricingRuleService.delete(id);
     }
-
-    public record CreatePricingRuleRequest(
-            String connectorType,
-            short hour,
-            BigDecimal pricePerKwh
-    ) {}
-
-    public record UpdatePricingRuleRequest(
-            String connectorType,
-            short hour,
-            BigDecimal pricePerKwh
-    ) {}
 }

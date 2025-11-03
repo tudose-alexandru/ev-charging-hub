@@ -15,6 +15,5 @@ public record SessionDTO(
         OffsetDateTime startedAt,
         OffsetDateTime endedAt,
         SessionStatus status,
-        OffsetDateTime createdAt,
-        Long version
+        OffsetDateTime createdAt
 ) { }
