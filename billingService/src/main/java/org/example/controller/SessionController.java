@@ -3,7 +3,6 @@ package org.example.controller;
 import lombok.RequiredArgsConstructor;
 import org.example.entity.Session;
 import org.example.service.interfaces.IInvoiceService;
-import org.example.service.interfaces.IOutboxService;
 import org.example.service.interfaces.ISessionService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,7 +17,6 @@ public class SessionController {
 
     private final ISessionService sessionService;
     private final IInvoiceService invoiceService;
-    private final IOutboxService outboxService;
 
     @PostMapping("/open")
     public ResponseEntity<Session> openSession(@RequestBody OpenSessionRequest request) {
@@ -41,9 +39,6 @@ public class SessionController {
         );
 
         var invoice = invoiceService.createFromSession(closed);
-
-        // emit eveniment în outbox (minimal)
-        outboxService.saveEvent("INVOICE_CREATED", invoice.getId().toString());
 
         return ResponseEntity.ok(invoice);
     }

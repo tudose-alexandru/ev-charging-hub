@@ -41,7 +41,4 @@ public class Session {
 
     @Column(name = "created_at")
     private OffsetDateTime createdAt;
-
-    @Column(name = "version")
-    private Long version;
 }

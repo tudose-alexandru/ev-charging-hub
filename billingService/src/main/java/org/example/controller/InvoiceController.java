@@ -5,7 +5,6 @@ import org.example.entity.Invoice;
 import org.example.entity.PaymentAttempt;
 import org.example.service.interfaces.IInvoiceService;
 import org.example.service.interfaces.IPaymentService;
-import org.example.service.interfaces.IOutboxService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,7 +18,6 @@ public class InvoiceController {
 
     private final IInvoiceService invoiceService;
     private final IPaymentService paymentService;
-    private final IOutboxService outboxService;
 
     @GetMapping
     public ResponseEntity<List<Invoice>> list() {
@@ -42,8 +40,6 @@ public class InvoiceController {
                 request.provider(),
                 request.payload()
         );
-
-        outboxService.saveEvent("INVOICE_PAID", id.toString());
 
         return ResponseEntity.ok(attempt);
     }

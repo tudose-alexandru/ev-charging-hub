@@ -19,7 +19,6 @@ public class SessionMapper {
                 .endedAt(entity.getEndedAt())
                 .status(entity.getStatus())
                 .createdAt(entity.getCreatedAt())
-                .version(entity.getVersion())
                 .build();
     }
 

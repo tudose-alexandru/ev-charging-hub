@@ -34,7 +34,6 @@ CREATE TABLE session (
                          ended_at TIMESTAMPTZ,
                          status VARCHAR(20) NOT NULL,
                          created_at TIMESTAMPTZ NOT NULL,
-                         version BIGINT
 );
 
 -- ============================================================
@@ -48,7 +47,6 @@ CREATE TABLE invoice (
                          status VARCHAR(20) NOT NULL,
                          created_at TIMESTAMPTZ NOT NULL,
                          paid_at TIMESTAMPTZ,
-                         version BIGINT
 );
 
 -- ============================================================
