@@ -4,15 +4,11 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <!--
-        AICI E CHEIA: Adaugă acest <parent>
-        Ăsta e "bunicul" care știe toate versiunile Spring Boot
-    -->
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.3.0</version> <!-- Sau orice versiune de Spring Boot vrei -->
-        <relativePath/> <!-- Nu uita asta -->
+        <version>3.3.0</version>
+        <relativePath/>
     </parent>
 
     <groupId>org.example</groupId>
@@ -27,13 +23,7 @@
     </modules>
 
     <properties>
-        <!--
-            Java 23 e cam nou, dar dacă ai JDK 23 instalat, e OK.
-            Majoritatea folosesc 17 sau 21 (care sunt LTS).
-            Părintele Spring Boot o să seteze automat Java 17,
-            dar tu îl suprascrii aici cu 23.
-        -->
-        <java.version>23</java.version>
+        <java.version>21</java.version>
         <maven.compiler.source>${java.version}</maven.compiler.source>
         <maven.compiler.target>${java.version}</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
