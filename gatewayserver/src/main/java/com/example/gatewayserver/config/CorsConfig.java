@@ -21,7 +21,7 @@ public class CorsConfig {
         config.addExposedHeader("X-Request-Size");
         config.addExposedHeader("X-Request-Duration");
         config.addExposedHeader("X-Service");
-        config.addExposedHeader("University-Correlation-Id");
+        config.addExposedHeader("EV-Charging-Hub-Correlation-Id");
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);

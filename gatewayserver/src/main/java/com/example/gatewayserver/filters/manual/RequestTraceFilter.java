@@ -24,11 +24,11 @@ public class RequestTraceFilter implements GlobalFilter {
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
         HttpHeaders requestHeaders = exchange.getRequest().getHeaders();
         if (isCorrelationIdPresent(requestHeaders)) {
-            logger.info("university-correlation-id found in RequestTraceFilter : {}", filterUtility.getCorrelationId(requestHeaders));
+            logger.info("ev-charging-hub-correlation-id found in RequestTraceFilter : {}", filterUtility.getCorrelationId(requestHeaders));
         } else {
             String correlationID = generateCorrelationId();
             exchange = filterUtility.setCorrelationId(exchange, correlationID);
-            logger.info("university-correlation-id generated in RequestTraceFilter : {}", correlationID);
+            logger.info("ev-charging-hub-correlation-id generated in RequestTraceFilter : {}", correlationID);
         }
         return chain.filter(exchange);
 
