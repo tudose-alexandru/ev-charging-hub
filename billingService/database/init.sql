@@ -1,3 +1,7 @@
+CREATE DATABASE billing_db;
+
+\connect billing_db;
+
 DROP TABLE IF EXISTS payment_attempt CASCADE;
 DROP TABLE IF EXISTS invoice_line CASCADE;
 DROP TABLE IF EXISTS invoice CASCADE;
