@@ -51,7 +51,7 @@ services:
     networks:
       - microservices-network
     environment:
-      POSTGRES_DB: ${BILLING_SERVICE_DB}
+      POSTGRES_DB: ${BILLING_DB}
       POSTGRES_USER: ${SPRING_DATASOURCE_USERNAME}
       POSTGRES_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
     extra_hosts:
@@ -63,14 +63,14 @@ services:
 
   billing-service:
     build: ./billingService
-    image: dianarentea/billing-service:${BILLING_SERVICE_VERSION}
+    image: dianarentea/billing-service:${BILLING_VERSION}
     #    ports:
     #      - "8080:8080"
     networks:
       - microservices-network
     environment:
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:8070/eureka/
-      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${BILLING_SERVICE_DB}
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${BILLING_DB}
       SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
       SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
     depends_on:
