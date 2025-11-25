@@ -13,7 +13,7 @@ services:
 
   gatewayserver:
     build: ./gatewayserver
-    image: dianarentea/gatewayserver:${GATEWAY_VERSION}
+    image: ev-charging-hub/gatewayserver:${GATEWAY_VERSION}
     ports:
       - "8072:8072"
     networks:
@@ -29,7 +29,7 @@ services:
 
   eurekaserver:
     build: ./eurekaserver
-    image: dianarentea/eurekaserver:${EUREKA_VERSION}
+    image: ev-charging-hub/eurekaserver:${EUREKA_VERSION}
     ports:
       - "8070:8070"
     networks:
@@ -63,7 +63,7 @@ services:
 
   billing-service:
     build: ./billingService
-    image: dianarentea/billing-service:${BILLING_VERSION}
+    image: ev-charging-hub/billing-service:${BILLING_VERSION}
     #    ports:
     #      - "8080:8080"
     networks:
