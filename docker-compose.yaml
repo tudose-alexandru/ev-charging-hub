@@ -51,7 +51,6 @@ services:
     networks:
       - microservices-network
     environment:
-      POSTGRES_DB: ${BILLING_DB}
       POSTGRES_USER: ${SPRING_DATASOURCE_USERNAME}
       POSTGRES_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
     extra_hosts:
@@ -71,6 +70,46 @@ services:
     environment:
       EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:8070/eureka/
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${BILLING_DB}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+    depends_on:
+      db:
+        condition: service_started
+      zipkin:
+        condition: service_started
+      eurekaserver:
+        condition: service_healthy
+
+  reservation-service:
+    build: ./reservationService
+    image: ev-charging-hub/reservation-service:${RESERVATION_VERSION}
+    #    ports:
+    #      - "8080:8080"
+    networks:
+      - microservices-network
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:8070/eureka/
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${RESERVATION_DB}
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+    depends_on:
+      db:
+        condition: service_started
+      zipkin:
+        condition: service_started
+      eurekaserver:
+        condition: service_healthy
+
+  station-service:
+    build: ./stationService
+    image: ev-charging-hub/station-service:${STATION_VERSION}
+    #    ports:
+    #      - "8080:8080"
+    networks:
+      - microservices-network
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:8070/eureka/
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${STATION_DB}
       SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
       SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
     depends_on:
