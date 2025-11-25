@@ -2,18 +2,17 @@ package org.example.dto;
 
 import lombok.Builder;
 import org.example.entity.enums.SessionStatus;
+import jakarta.validation.constraints.NotNull;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 
 @Builder
 public record SessionDTO(
-        Long id,
-        Long reservationId,
-        Long connectorId,
-        BigDecimal kwh,
-        OffsetDateTime startedAt,
+        @NotNull Long reservationId,
+        @NotNull Long connectorId,
+        @NotNull BigDecimal kwh,
+        @NotNull OffsetDateTime startedAt,
         OffsetDateTime endedAt,
-        SessionStatus status,
-        OffsetDateTime createdAt
+        @NotNull SessionStatus status
 ) { }

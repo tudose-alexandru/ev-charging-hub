@@ -5,8 +5,10 @@ import org.example.entity.PricingRule;
 import org.example.repository.PricingRuleRepository;
 import org.example.service.interfaces.IPricingRuleService;
 import org.springframework.stereotype.Service;
+import org.springframework.dao.EmptyResultDataAccessException;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 @Service
 @RequiredArgsConstructor
@@ -31,18 +33,19 @@ public class PricingRuleService implements IPricingRuleService {
 
     @Override
     public BigDecimal getPrice(String connectorType, short hour) {
-        PricingRule rule = repository
+        return repository
                 .findByConnectorTypeAndHour(connectorType, hour)
-                .orElseThrow(() ->
-                        new IllegalArgumentException("Pricing rule not found for connectorType=" + connectorType + " and hour=" + hour));
-        return rule.getPricePerKwh();
+                .map(PricingRule::getPricePerKwh)
+                .orElse(BigDecimal.ZERO)
+                .setScale(2, RoundingMode.HALF_UP);
     }
 
     @Override
     public void delete(Long id) {
-        // Use orElseThrow to align with the pattern used elsewhere
-        repository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Pricing rule not found with id: " + id));
-        repository.deleteById(id);
+        try {
+            repository.deleteById(id);
+        } catch (EmptyResultDataAccessException e) {
+            throw new IllegalArgumentException("Pricing rule not found with id: " + id);
+        }
     }
 }

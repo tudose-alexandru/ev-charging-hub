@@ -11,7 +11,6 @@ public class PricingRuleMapper {
     public PricingRuleDTO toDTO(PricingRule entity) {
         if (entity == null) return null;
         return PricingRuleDTO.builder()
-                .id(entity.getId())
                 .connectorType(entity.getConnectorType())
                 .hour(entity.getHour())
                 .pricePerKwh(entity.getPricePerKwh())

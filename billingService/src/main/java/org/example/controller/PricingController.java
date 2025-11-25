@@ -2,46 +2,52 @@ package org.example.controller;
 
 import lombok.RequiredArgsConstructor;
 import org.example.dto.PricingRuleCreateDTO;
-import org.example.entity.PricingRule;
+import org.example.dto.PricingRuleDTO;
+import org.example.mapper.PricingRuleMapper;
 import org.example.service.PricingRuleService;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/pricing-rules")
 @RequiredArgsConstructor
+@Validated
 public class PricingController {
 
     private final PricingRuleService pricingRuleService;
+    private final PricingRuleMapper pricingRuleMapper;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public PricingRule create(@RequestBody PricingRuleCreateDTO request) {
-        PricingRule rule = new PricingRule();
-        rule.setConnectorType(request.connectorType());
-        rule.setHour(request.hour());
-        rule.setPricePerKwh(request.pricePerKwh());
-        return pricingRuleService.create(rule);
+    public PricingRuleDTO create(@RequestBody @Valid PricingRuleCreateDTO request) {
+        var rule = pricingRuleMapper.toEntity(request);
+        var saved = pricingRuleService.create(rule);
+        return pricingRuleMapper.toDTO(saved);
     }
 
     @PutMapping("/{id}")
-    public PricingRule update(@PathVariable Long id, @RequestBody PricingRuleCreateDTO request) {
-        return pricingRuleService.update(
+    public PricingRuleDTO update(@PathVariable Long id, @RequestBody @Valid PricingRuleCreateDTO request) {
+        var updated = pricingRuleService.update(
                 id,
                 request.connectorType(),
                 request.hour(),
                 request.pricePerKwh()
         );
+        return pricingRuleMapper.toDTO(updated);
     }
 
     @PatchMapping("/{id}")
-    public PricingRule patch(@PathVariable Long id, @RequestBody PricingRuleCreateDTO request) {
-        return pricingRuleService.update(
+    public PricingRuleDTO patch(@PathVariable Long id, @RequestBody @Valid PricingRuleCreateDTO request) {
+        var updated = pricingRuleService.update(
                 id,
                 request.connectorType(),
                 request.hour(),
                 request.pricePerKwh()
         );
+        return pricingRuleMapper.toDTO(updated);
     }
 
     @DeleteMapping("/{id}")

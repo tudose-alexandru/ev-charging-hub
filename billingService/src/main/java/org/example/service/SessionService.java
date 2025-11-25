@@ -8,6 +8,7 @@ import org.example.service.interfaces.ISessionService;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
+import java.time.Clock;
 import java.time.OffsetDateTime;
 
 @Service
@@ -15,11 +16,15 @@ import java.time.OffsetDateTime;
 public class SessionService implements ISessionService {
 
     private final SessionRepository repository;
+    private final Clock clock;
 
     @Override
     public Session openSession(Session session) {
         session.setStatus(SessionStatus.OPEN);
-        session.setCreatedAt(OffsetDateTime.now());
+        if (session.getStartedAt() == null) {
+            session.setStartedAt(OffsetDateTime.now(clock));
+        }
+        session.setCreatedAt(OffsetDateTime.now(clock));
         return repository.save(session);
     }
 
@@ -27,10 +32,12 @@ public class SessionService implements ISessionService {
     public Session closeSession(Long sessionId, BigDecimal kwh, OffsetDateTime endedAt) {
         Session session = repository.findById(sessionId)
                 .orElseThrow(() -> new IllegalArgumentException("Session not found with id: " + sessionId));
-
+        if (session.getStatus() == SessionStatus.CLOSED) {
+            throw new IllegalArgumentException("Session is already CLOSED and cannot be closed again");
+        }
         session.setStatus(SessionStatus.CLOSED);
         session.setKwh(kwh);
-        session.setEndedAt(endedAt != null ? endedAt : OffsetDateTime.now());
+        session.setEndedAt(endedAt != null ? endedAt : OffsetDateTime.now(clock));
 
         return repository.save(session);
     }

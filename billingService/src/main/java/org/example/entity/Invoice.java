@@ -6,6 +6,8 @@ import org.example.entity.enums.InvoiceStatus;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Builder
@@ -37,4 +39,17 @@ public class Invoice {
 
     @Column(name = "paid_at")
     private OffsetDateTime paidAt;
+
+    @OneToMany(mappedBy = "invoice", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<InvoiceLine> lines = new ArrayList<>();
+
+    @Version
+    @Column(name = "version")
+    private Long version;
+
+    public void addLine(InvoiceLine line) {
+        if (line == null) return;
+        line.setInvoice(this);
+        this.lines.add(line);
+    }
 }

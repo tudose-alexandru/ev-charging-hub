@@ -17,8 +17,9 @@ public class InvoiceLine {
     @Column(name = "id")
     private Long id;
 
-    @Column(name = "invoice_id")
-    private Long invoiceId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "invoice_id", nullable = false)
+    private Invoice invoice;
 
     @Column(name = "hour")
     private Short hour;

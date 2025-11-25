@@ -7,5 +7,5 @@ import java.math.BigDecimal;
 
 @Builder
 public record QuoteDTO(
-    @NotNull BigDecimal amnount
+    @NotNull BigDecimal amount
 ) { }

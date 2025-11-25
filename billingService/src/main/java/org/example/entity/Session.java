@@ -1,6 +1,5 @@
 package org.example.entity;
 
-
 import jakarta.persistence.*;
 import lombok.*;
 import org.example.entity.enums.SessionStatus;
@@ -41,4 +40,8 @@ public class Session {
 
     @Column(name = "created_at")
     private OffsetDateTime createdAt;
+
+    @Version
+    @Column(name = "version")
+    private Long version;
 }

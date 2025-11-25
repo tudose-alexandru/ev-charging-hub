@@ -1,14 +1,13 @@
 package org.example.dto;
 
 import lombok.Builder;
+import jakarta.validation.constraints.NotNull;
 import java.math.BigDecimal;
 
 @Builder
 public record InvoiceLineDTO(
-        Long id,
-        Long invoiceId,
-        Short hour,
-        BigDecimal kwh,
-        BigDecimal pricePerKwh,
-        BigDecimal lineAmount
+        @NotNull Short hour,
+        @NotNull BigDecimal kwh,
+        @NotNull BigDecimal pricePerKwh,
+        @NotNull BigDecimal lineAmount
 ) { }

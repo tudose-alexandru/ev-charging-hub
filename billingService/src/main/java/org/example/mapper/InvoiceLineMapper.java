@@ -10,8 +10,6 @@ public class InvoiceLineMapper {
     public InvoiceLineDTO toDTO(InvoiceLine entity) {
         if (entity == null) return null;
         return InvoiceLineDTO.builder()
-                .id(entity.getId())
-                .invoiceId(entity.getInvoiceId())
                 .hour(entity.getHour())
                 .kwh(entity.getKwh())
                 .pricePerKwh(entity.getPricePerKwh())
