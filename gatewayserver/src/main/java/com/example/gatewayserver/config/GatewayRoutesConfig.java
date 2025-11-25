@@ -9,32 +9,32 @@ import org.springframework.context.annotation.Configuration;
 public class GatewayRoutesConfig {
 
     @Bean
-    public RouteLocator universityRoutes(RouteLocatorBuilder builder) {
+    public RouteLocator projectRoutes(RouteLocatorBuilder builder) {
         return builder.routes()
                 .route(p -> p
-                        .path("/university/courses/**")
+                        .path("/billing/**")
                         .filters(f -> f
-                                .addRequestHeader("X-Service", "courses-service")
-                                .addResponseHeader("X-Service", "courses-service")
-                                .rewritePath("/university/courses/(?<segment>.*)", "/${segment}")
+                                .addRequestHeader("X-Service", "billing-service")
+                                .addResponseHeader("X-Service", "billing-service")
+                                .rewritePath("/billing/(?<segment>.*)", "/${segment}")
                         )
-                        .uri("lb://courses"))
+                        .uri("lb://billing-service"))
                 .route(p -> p
-                        .path("/university/secretary/**")
+                        .path("/reservation/**")
                         .filters(f -> f
-                                .addRequestHeader("X-Service", "secretary-service")
-                                .addResponseHeader("X-Service", "secretary-service")
-                                .rewritePath("/university/secretary/(?<segment>.*)", "/${segment}")
+                                .addRequestHeader("X-Service", "reservation-service")
+                                .addResponseHeader("X-Service", "reservation-service")
+                                .rewritePath("/reservation/(?<segment>.*)", "/${segment}")
                         )
-                        .uri("lb://secretary"))
+                        .uri("lb://reservation-service"))
                 .route(p -> p
-                        .path("/university/enrollment/**")
+                        .path("/station/**")
                         .filters(f -> f
-                                .addRequestHeader("X-Service", "enrollment-service")
-                                .addResponseHeader("X-Service", "enrollment-service")
-                                .rewritePath("/university/enrollment/(?<segment>.*)", "/${segment}")
+                                .addRequestHeader("X-Service", "station-service")
+                                .addResponseHeader("X-Service", "station-service")
+                                .rewritePath("/station/(?<segment>.*)", "/${segment}")
                         )
-                        .uri("lb://enrollment"))
+                        .uri("lb://station-service"))
                 .build();
     }
 }
