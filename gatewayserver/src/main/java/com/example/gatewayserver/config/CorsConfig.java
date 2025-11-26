@@ -22,6 +22,7 @@ public class CorsConfig {
         config.addExposedHeader("X-Request-Duration");
         config.addExposedHeader("X-Service");
         config.addExposedHeader("EV-Charging-Hub-Correlation-Id");
+        config.addExposedHeader("X-Client-Region");
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);

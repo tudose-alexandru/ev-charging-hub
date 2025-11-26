@@ -1,3 +1,7 @@
+CREATE DATABASE station_db;
+
+\connect station_db;
+
 -- ============================================================
 -- Station Service - Database schema (PostgreSQL)
 -- FULL RESET: drops everything and recreates with LONG IDs
