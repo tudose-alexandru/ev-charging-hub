@@ -1,3 +1,7 @@
+CREATE DATABASE reservation_db;
+
+\connect reservation_db;
+
 -- Drop tables if they exist (in correct order due to foreign key constraints)
 DROP TABLE IF EXISTS reservation_audit_entity;
 DROP TABLE IF EXISTS reservation_hold_entity;
