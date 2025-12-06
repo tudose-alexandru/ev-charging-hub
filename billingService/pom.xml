@@ -139,7 +139,7 @@
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
                     <image>
-                        <name>dianarentea/${project.artifactId}:v7</name>
+                        <name>ev-charging-hub/${project.artifactId}:v7</name>
                     </image>
                 </configuration>
 

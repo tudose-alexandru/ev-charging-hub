@@ -26,7 +26,7 @@ public class RateLimitMetadataFilter implements GlobalFilter {
     public static final String ATTR_TOKEN = "rateLimitToken";
 
     private static final int LIMIT = 10;
-    private static final int WINDOW_SECONDS = 10
+    private static final int WINDOW_SECONDS = 10;
     private final Map<String, Window> windows = new ConcurrentHashMap<>();
 
     private static final class Window {

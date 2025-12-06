@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "ev-charging-hub-480012",
+  "private_key_id": "9ea1c7c872d6693ab2a9abb99c5fa5df09389f3b",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvwIBADANBgkqhkiG9w0BAQEFAASCBKkwggSlAgEAAoIBAQDJHRTnZo+/Y4pz\nnmycEA8d5NxQtz/BR2jiNft3019TpECI3KryTwMEWw+n/bDkGBn328bN/nW4SlD+\nfaEK8BVx2NsEWCNEHxExk3x1LApIGXIFwWB31oR6by8H+du7A5UJhufvXdBn8aQW\nUqbKhzpYiIgTzYJjf7dqtfS8WoKMwNkEzi9sRSZaQ5JY5WHcITL7kY2Q9oj9wg3k\nrhVifH/2D73TEIV8TwnumEJk0YnQAkAiBmaloVhlyiWgIdQvg8P/+90bOOdWtfgM\nougegYsFRWPQ56ykNLfc9HTblZk5UQeqvKeFahGvNPAwLD720D1ouXGcQ/ENsNTo\nHBXzhW0VAgMBAAECggEAOW0Z7nddPYe1XY1Tsv5s6prShCPHSy/SVaGXdCBBnJcO\nrGXiVD1WfbRo1I2+qGrvY1R4wJJT1/M0jG6gAQkL/o2vAF8Qdt+uH6tfAvA34V2O\nrvEIVD/HZVSBJ/RjF1QPBwDkEngFzeB0e8FPCg6yDNyzioAIptOtsoVRZEUt+PWI\nhOa9BKVr8T/BrdJIbrBYCcJrGdbEo20+jqx+R5LEnf4uqLXdmYqgtSXktCwpgOLe\nf6IGtSzU8ray2EoU5exnvJgCqM8dIFFZ43QsUrva0MI68Y8CNmDsYWVyP5kVtBOo\nigClNh4sNgogGQSClsBFaZ53u27aY4dhtH0gncGjcwKBgQDoF0DNHFceeRWDDuiY\nQ0lfoDsSall1XRMrL9DDD8m2eAJU4moUMDmcv4AIE13UXiEQdOROCzPwutrtZE1V\np8EfsTvnYvOfFG3VdSgSgTvSH8xho7nEiORGwytKXjtJa2SptfHjKdQkHJ+L8FKJ\nbguaENRfpQQKAw4Y6wn5oHBb5wKBgQDd1OP/9HIk0TZyT3P/gNn6I1ioeBKdf57K\nk3+YDIT/ZQxTvpFGge6H7K1SJ5RXBKrZ2uKvUAkBihD7I5/WZ0sqaY1m7koAszCO\nDO2lhhGWVRf+iJ3qHMMvj/8qaC9xAqJUWAYkWLGlXek9tgQ32JQ1cKS8P59PG00P\nc6hltJivowKBgQDHvYtleqh3b1nWKvR+Zho1lB6CoMhQu0ON/V67IVFGGk5XY2xL\n550Ni7nSOWidJk1qbk8142pWGVnkyFfOCcupTMzzPDPSirBj7qoIEvS6x+cLeO6d\nd/qN89XD8QkxDJ3beNyt1gfe9EtTEgbWg8C0XRuJHOk2/J4bT9yL20oXrQKBgQDH\nm1fpqbDH9kVSyLGtF+mMTh/pv9moRPzCdcSbMbC/CtLzzAd29VWIk2xF/31Ya8e8\nrlvJum/QJccv5BdgWqPlLwNgukx2osavG2z/w0qyBjHIBHBsB6OOebj2FLeTrfYZ\nhPdJ31FCZuWIdO8IvWZnS8u/5FPaX8uQetbtZXr6lwKBgQCJN4S0MojHQeXdzwmb\nHFOucpt6XPmU+7R4V3HG44W6FV5B1mShfhTMEG9QnTbBfY82p7xN4Diz4izJ9bPR\nA9XF5qjOpei7BDVXtKjZpUYCvDe8QXSmo7dLL2FI565ITw/2FX35/LhTuo0dWJQn\nEN5EBXW4ei0l1fl+LwsPeWojbg==\n-----END PRIVATE KEY-----\n",
+  "client_email": "gateway-backend@ev-charging-hub-480012.iam.gserviceaccount.com",
+  "client_id": "107906102109232143927",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/gateway-backend%40ev-charging-hub-480012.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
