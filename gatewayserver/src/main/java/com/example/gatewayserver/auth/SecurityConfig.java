@@ -41,27 +41,28 @@ public class SecurityConfig {
     private final String idProject = "ev-charging-hub-480012";
 
     @Bean
-    public SecurityWebFilterChain securityFilterChain(ServerHttpSecurity http) {
+    public SecurityWebFilterChain securityFilterChain(ServerHttpSecurity http){
 
         http
                 .oauth2Login(oauth2 -> oauth2
                         .authenticationSuccessHandler(successHandler()))
                 .oauth2Client(Customizer.withDefaults())
                 .authorizeExchange(exchange -> exchange
+                        .pathMatchers(HttpMethod.POST, "/billing/pricing-rules/**").hasRole("ADMIN")
+                        .pathMatchers(HttpMethod.PUT, "/billing/pricing-rules/**").hasRole("ADMIN")
+                        .pathMatchers(HttpMethod.PATCH, "/billing/pricing-rules/**").hasRole("ADMIN")
+                        .pathMatchers(HttpMethod.DELETE, "/billing/pricing-rules/**").hasRole("ADMIN")
+                        .pathMatchers(HttpMethod.GET, "/billing/invoices").hasRole("ADMIN")
+                        .pathMatchers("/billing/**").hasAnyRole("USER","ADMIN")
 
                         .pathMatchers(HttpMethod.POST, "/station/stations").hasRole("ADMIN")
-
                         .pathMatchers(HttpMethod.PATCH, "/station/stations/**").hasRole("ADMIN")
-
                         .pathMatchers(HttpMethod.POST, "/station/stations/*/connectors").hasRole("ADMIN")
-
                         .pathMatchers(HttpMethod.PATCH, "/station/connectors/*/status").hasRole("ADMIN")
-
                         .pathMatchers("/station/**").hasAnyRole("USER", "ADMIN")
+
                         .pathMatchers(HttpMethod.GET, "/reservation/reservations/*/audit").hasRole("ADMIN")
-
                         .pathMatchers(HttpMethod.POST, "/reservation/reservation-holds/cleanup").hasRole("ADMIN")
-
                         .pathMatchers("/reservations/**").hasAnyRole("USER","ADMIN")
                         .pathMatchers("/reservation-holds/**").hasAnyRole("USER","ADMIN")
 
@@ -103,7 +104,6 @@ public class SecurityConfig {
 
                             try {
                                 Set<GrantedAuthority> iamRoles = getIamRoles(userRequest, oidcUser);
-                                System.out.println("[IAM] Roles from IAM: " + iamRoles);
                                 mappedAuthorities.addAll(iamRoles);
                             } catch (GeneralSecurityException | IOException e) {
                                 System.out.println("[IAM] Error while fetching IAM roles: " + e.getMessage());
@@ -116,7 +116,6 @@ public class SecurityConfig {
             }
         };
     }
-
 
     private Set<GrantedAuthority> getIamRoles(OidcUserRequest userRequest, OidcUser oidcUser) throws GeneralSecurityException, IOException {
         GoogleCredentials credentials = GoogleCredentials

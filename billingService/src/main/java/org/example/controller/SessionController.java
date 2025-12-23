@@ -1,0 +1,47 @@
+package org.example.controller;
+
+import lombok.RequiredArgsConstructor;
+import org.example.dto.InvoiceDTO;
+import org.example.dto.SessionCloseDTO;
+import org.example.dto.SessionCreateDTO;
+import org.example.dto.SessionDTO;
+import org.example.entity.Session;
+import org.example.mapper.InvoiceMapper;
+import org.example.mapper.SessionMapper;
+import org.example.service.interfaces.IInvoiceService;
+import org.example.service.interfaces.ISessionService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
+
+@RestController
+@RequestMapping("/sessions")
+@RequiredArgsConstructor
+@Validated
+public class SessionController {
+
+    private final ISessionService sessionService;
+    private final IInvoiceService invoiceService;
+    private final SessionMapper sessionMapper;
+    private final InvoiceMapper invoiceMapper;
+
+    @PostMapping("/open")
+    public ResponseEntity<SessionDTO> openSession(@RequestBody @Valid SessionCreateDTO request) {
+        Session s = sessionMapper.toEntity(request);
+        Session saved = sessionService.openSession(s);
+        return ResponseEntity.ok(sessionMapper.toDTO(saved));
+    }
+
+    @PostMapping("/{id}/close")
+    public ResponseEntity<InvoiceDTO> closeAndBill(@PathVariable("id") Long id, @RequestBody @Valid SessionCloseDTO request) {
+        Session closed = sessionService.closeSession(
+                id,
+                request.kwh(),
+                request.endedAt()
+        );
+
+        var invoice = invoiceService.createFromSession(closed);
+        return ResponseEntity.ok(invoiceMapper.toDTO(invoice));
+    }
+}
