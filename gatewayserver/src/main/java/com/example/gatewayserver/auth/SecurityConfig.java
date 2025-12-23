@@ -58,6 +58,12 @@ public class SecurityConfig {
                         .pathMatchers(HttpMethod.PATCH, "/station/connectors/*/status").hasRole("ADMIN")
 
                         .pathMatchers("/station/**").hasAnyRole("USER", "ADMIN")
+                        .pathMatchers(HttpMethod.GET, "/reservation/reservations/*/audit").hasRole("ADMIN")
+
+                        .pathMatchers(HttpMethod.POST, "/reservation/reservation-holds/cleanup").hasRole("ADMIN")
+
+                        .pathMatchers("/reservations/**").hasAnyRole("USER","ADMIN")
+                        .pathMatchers("/reservation-holds/**").hasAnyRole("USER","ADMIN")
 
                         .anyExchange().authenticated())
                 .csrf(csrf -> csrf.disable());

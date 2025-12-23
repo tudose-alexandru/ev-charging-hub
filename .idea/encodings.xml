@@ -3,6 +3,8 @@
   <component name="Encoding">
     <file url="file://$PROJECT_DIR$/billingService/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/billingService/src/main/resources" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/reservationService/src/main/java" charset="UTF-8" />
+    <file url="file://$PROJECT_DIR$/reservationService/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/src/main/resources" charset="UTF-8" />
     <file url="file://$PROJECT_DIR$/stationService/src/main/java" charset="UTF-8" />
