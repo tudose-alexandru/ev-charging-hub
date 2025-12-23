@@ -65,11 +65,9 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
-      #- postgres_data:/var/lib/postgresql/data //persist in container
-      #- ./postgres-data:/var/lib/postgresql/data
-      - ./billingService/database:/docker-entrypoint-initdb.d
-      - ./stationService/database:/docker-entrypoint-initdb.d
-      - ./reservationService/database:/docker-entrypoint-initdb.d
+      - ./billingService/database/init.sql:/docker-entrypoint-initdb.d/billing.sql
+      - ./stationService/database/init.sql:/docker-entrypoint-initdb.d/station.sql
+      - ./reservationService/database/init.sql:/docker-entrypoint-initdb.d/reservation.sql
 
   billing-service:
     build: ./billingService

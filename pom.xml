@@ -10,10 +10,10 @@
     <packaging>pom</packaging>
     <modules>
         <module>billingService</module>
-        <module>gatewayserver</module>
-        <module>eurekaserver</module>
         <module>stationService</module>
         <module>reservationService</module>
+        <module>gatewayserver</module>
+        <module>eurekaserver</module>
     </modules>
 
     <properties>
