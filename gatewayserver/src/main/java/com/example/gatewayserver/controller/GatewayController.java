@@ -19,7 +19,7 @@ public class GatewayController {
 
     @GetMapping
     public ResponseEntity<String> home(){
-        return ResponseEntity.ok("Gateway is up. Use /reservation/** routes. Login via OAuth2 at /oauth2/authorization/google if not authenticated.");
+        return ResponseEntity.ok("Gateway is up. Use /{service}/** routes. Login via OAuth2 at /oauth2/authorization/google if not authenticated.");
     }
 
     @GetMapping("/access-token")

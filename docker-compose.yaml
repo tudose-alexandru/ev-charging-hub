@@ -28,6 +28,8 @@ services:
         condition: service_started
       eurekaserver:
         condition: service_healthy
+      station-service:
+        condition: service_started
       reservation-service:
         condition: service_started
 
@@ -63,6 +65,7 @@ services:
     volumes:
       #- postgres_data:/var/lib/postgresql/data //persist in container
       #- ./postgres-data:/var/lib/postgresql/data
+      - ./stationService/database:/docker-entrypoint-initdb.d
       - ./reservationService/database:/docker-entrypoint-initdb.d
 
 #  billing-service:
@@ -85,25 +88,25 @@ services:
 #      eurekaserver:
 #        condition: service_healthy
 
-  reservation-service:
-    build: ./reservationService
-    image: ev-charging-hub/reservation-service:${RESERVATION_VERSION}
-    #    ports:
-    #      - "8080:8080"
-    networks:
-      - microservices-network
-    environment:
-      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:8070/eureka/
-      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${RESERVATION_DB}
-      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
-      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
-    depends_on:
-      db:
-        condition: service_started
-      zipkin:
-        condition: service_started
-      eurekaserver:
-        condition: service_healthy
+#  reservation-service:
+#    build: ./reservationService
+#    image: ev-charging-hub/reservation-service:${RESERVATION_VERSION}
+#    #    ports:
+#    #      - "8080:8080"
+#    networks:
+#      - microservices-network
+#    environment:
+#      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:8070/eureka/
+#      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${RESERVATION_DB}
+#      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+#      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+#    depends_on:
+#      db:
+#        condition: service_started
+#      zipkin:
+#        condition: service_started
+#      eurekaserver:
+#        condition: service_healthy
 
 #  station-service:
 #    build: ./stationService

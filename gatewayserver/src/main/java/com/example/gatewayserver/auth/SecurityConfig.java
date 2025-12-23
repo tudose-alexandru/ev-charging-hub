@@ -38,11 +38,10 @@ import java.util.stream.Collectors;
 
 @Configuration
 public class SecurityConfig {
-
     private final String idProject = "ev-charging-hub-480012";
 
     @Bean
-    public SecurityWebFilterChain securityFilterChain(ServerHttpSecurity http){
+    public SecurityWebFilterChain securityFilterChain(ServerHttpSecurity http) {
 
         http
                 .oauth2Login(oauth2 -> oauth2
@@ -50,6 +49,15 @@ public class SecurityConfig {
                 .oauth2Client(Customizer.withDefaults())
                 .authorizeExchange(exchange -> exchange
 
+                        .pathMatchers(HttpMethod.POST, "/station/stations").hasRole("ADMIN")
+
+                        .pathMatchers(HttpMethod.PATCH, "/station/stations/**").hasRole("ADMIN")
+
+                        .pathMatchers(HttpMethod.POST, "/station/stations/*/connectors").hasRole("ADMIN")
+
+                        .pathMatchers(HttpMethod.PATCH, "/station/connectors/*/status").hasRole("ADMIN")
+
+                        .pathMatchers("/station/**").hasAnyRole("USER", "ADMIN")
                         .pathMatchers(HttpMethod.GET, "/reservation/reservations/*/audit").hasRole("ADMIN")
 
                         .pathMatchers(HttpMethod.POST, "/reservation/reservation-holds/cleanup").hasRole("ADMIN")
