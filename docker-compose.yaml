@@ -13,7 +13,7 @@ services:
 
   gatewayserver:
     build: ./gatewayserver
-    image: ev-charging-hub/gatewayserver:${GATEWAY_VERSION}
+    image: dianarentea/gatewayserver:${GATEWAY_VERSION}
     ports:
       - "8072:8072"
     networks:
@@ -21,6 +21,8 @@ services:
     environment:
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
+    volumes:
+      - ./gateway-backend.json:/secrets/gateway-backend.json
     depends_on:
       zipkin:
         condition: service_started
