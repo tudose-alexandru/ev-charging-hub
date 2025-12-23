@@ -13,7 +13,7 @@ services:
 
   gatewayserver:
     build: ./gatewayserver
-    image: dianarentea/gatewayserver:${GATEWAY_VERSION}
+    image: ev-charging-hub/gatewayserver:${GATEWAY_VERSION}
     ports:
       - "8072:8072"
     networks:
