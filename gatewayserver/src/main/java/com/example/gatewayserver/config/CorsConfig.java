@@ -27,6 +27,9 @@ public class CorsConfig {
         config.addExposedHeader("X-RateLimit-Remaining");
         config.addExposedHeader("X-RateLimit-Reset");
 
+        config.addExposedHeader("X-Client-Region");
+
+        config.addExposedHeader("X-API-Version");
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", config);
 
