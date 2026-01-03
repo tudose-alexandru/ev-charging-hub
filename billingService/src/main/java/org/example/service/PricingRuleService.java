@@ -1,6 +1,7 @@
 package org.example.service;
 
 import lombok.RequiredArgsConstructor;
+import org.example.domain.PricingRuleDomain;
 import org.example.entity.PricingRule;
 import org.example.repository.PricingRuleRepository;
 import org.example.service.interfaces.IPricingRuleService;
@@ -15,9 +16,11 @@ import java.math.RoundingMode;
 public class PricingRuleService implements IPricingRuleService {
 
     private final PricingRuleRepository repository;
+    private final PricingRuleDomain pricingRuleDomain;
 
     @Override
     public PricingRule create(PricingRule rule) {
+        pricingRuleDomain.validate(rule.getConnectorType(), rule.getHour(), rule.getPricePerKwh());
         return repository.save(rule);
     }
 
@@ -25,9 +28,9 @@ public class PricingRuleService implements IPricingRuleService {
     public PricingRule update(Long id, String connectorType, short hour, BigDecimal pricePerKwh) {
         PricingRule existing = repository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Pricing rule not found with id: " + id));
-        existing.setConnectorType(connectorType);
-        existing.setHour(hour);
-        existing.setPricePerKwh(pricePerKwh);
+        
+        pricingRuleDomain.update(existing, connectorType, hour, pricePerKwh);
+        
         return repository.save(existing);
     }
 
