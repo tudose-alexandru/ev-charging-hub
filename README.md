@@ -3,7 +3,7 @@
 Main team (TW):
 - Iosif Alexandru-Cristian (Iofise)
 - Priboi Andrei (andreiprb)
-- Palaghia Andrei (PalaESef)
+
 - Tudose Alexandru-Vasile (Chewdoughsay)
 
 Auxiliary members (VVSS):
