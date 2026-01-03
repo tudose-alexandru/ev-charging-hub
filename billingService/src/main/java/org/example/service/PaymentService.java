@@ -1,12 +1,11 @@
 package org.example.service;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.example.domain.InvoiceDomain;
 import org.example.domain.PaymentDomain;
 import org.example.entity.Invoice;
 import org.example.entity.PaymentAttempt;
-import org.example.entity.enums.InvoiceStatus;
-import org.example.entity.enums.PaymentStatus;
 import org.example.repository.InvoiceRepository;
 import org.example.repository.PaymentAttemptRepository;
 import org.example.service.interfaces.IPaymentService;
@@ -19,6 +18,7 @@ import java.time.OffsetDateTime;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class PaymentService implements IPaymentService {
 
     private final InvoiceRepository invoiceRepository;
@@ -30,9 +30,13 @@ public class PaymentService implements IPaymentService {
     @Override
     @Transactional
     public PaymentAttempt payInvoice(Long invoiceId, BigDecimal amount, String provider, String payload) {
+        log.info("Processing payment for invoice ID: {}, provider: {}, amount: {}", invoiceId, provider, amount);
         // 1. Service Layer check: Existence
         Invoice invoice = invoiceRepository.findById(invoiceId)
-                .orElseThrow(() -> new IllegalArgumentException("Invoice not found with id: " + invoiceId));
+                .orElseThrow(() -> {
+                    log.error("Invoice not found with id: {}", invoiceId);
+                    return new IllegalArgumentException("Invoice not found with id: " + invoiceId);
+                });
 
         // 2. Domain Layer logic: Business rules
         invoiceDomain.pay(invoice, OffsetDateTime.now(clock));
@@ -45,6 +49,7 @@ public class PaymentService implements IPaymentService {
         attempt = paymentAttemptRepository.save(attempt);
         invoiceRepository.save(invoice);
 
+        log.info("Payment successful for invoice ID: {}, attempt ID: {}", invoiceId, attempt.getId());
         return attempt;
     }
 }

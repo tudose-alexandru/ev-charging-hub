@@ -1,6 +1,7 @@
 package org.example.controller;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.example.dto.QuoteCreateDTO;
 import org.example.dto.QuoteDTO;
 import org.example.service.interfaces.IQuoteService;
@@ -15,12 +16,14 @@ import java.math.BigDecimal;
 @RequestMapping("/quote")
 @RequiredArgsConstructor
 @Validated
+@Slf4j
 public class QuoteController {
 
     private final IQuoteService quoteService;
 
     @PostMapping
     public ResponseEntity<QuoteDTO> quote(@RequestBody @Valid QuoteCreateDTO request) {
+        log.info("REST request to get quote for request: {}", request);
         BigDecimal total = quoteService.quote(
                 request.connectorType(),
                 request.hour(),

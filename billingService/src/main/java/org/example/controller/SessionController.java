@@ -1,6 +1,7 @@
 package org.example.controller;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.example.dto.InvoiceDTO;
 import org.example.dto.SessionCloseDTO;
 import org.example.dto.SessionCreateDTO;
@@ -19,6 +20,7 @@ import jakarta.validation.Valid;
 @RequestMapping("/sessions")
 @RequiredArgsConstructor
 @Validated
+@Slf4j
 public class SessionController {
 
     private final ISessionService sessionService;
@@ -28,6 +30,7 @@ public class SessionController {
 
     @PostMapping("/open")
     public ResponseEntity<SessionDTO> openSession(@RequestBody @Valid SessionCreateDTO request) {
+        log.info("REST request to open session: {}", request);
         Session s = sessionMapper.toEntity(request);
         Session saved = sessionService.openSession(s);
         return ResponseEntity.ok(sessionMapper.toDTO(saved));
@@ -35,6 +38,7 @@ public class SessionController {
 
     @PostMapping("/{id}/close")
     public ResponseEntity<InvoiceDTO> closeAndBill(@PathVariable("id") Long id, @RequestBody @Valid SessionCloseDTO request) {
+        log.info("REST request to close session ID: {} with request: {}", id, request);
         Session closed = sessionService.closeSession(
                 id,
                 request.kwh(),
