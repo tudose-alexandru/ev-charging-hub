@@ -9,4 +9,5 @@ public interface IInvoiceService {
     Invoice createFromSession(Session session);
     List<Invoice> list();
     Invoice getById(Long id);
+    Invoice cancel(Long id);
 }

@@ -1,10 +1,11 @@
 package org.example.service;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.example.domain.InvoiceDomain;
+import org.example.domain.PaymentDomain;
 import org.example.entity.Invoice;
 import org.example.entity.PaymentAttempt;
-import org.example.entity.enums.InvoiceStatus;
-import org.example.entity.enums.PaymentStatus;
 import org.example.repository.InvoiceRepository;
 import org.example.repository.PaymentAttemptRepository;
 import org.example.service.interfaces.IPaymentService;
@@ -17,36 +18,38 @@ import java.time.OffsetDateTime;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class PaymentService implements IPaymentService {
 
     private final InvoiceRepository invoiceRepository;
     private final PaymentAttemptRepository paymentAttemptRepository;
     private final Clock clock;
+    private final InvoiceDomain invoiceDomain;
+    private final PaymentDomain paymentDomain;
 
     @Override
     @Transactional
     public PaymentAttempt payInvoice(Long invoiceId, BigDecimal amount, String provider, String payload) {
+        log.info("Processing payment for invoice ID: {}, provider: {}, amount: {}", invoiceId, provider, amount);
+        // 1. Service Layer check: Existence
         Invoice invoice = invoiceRepository.findById(invoiceId)
-                .orElseThrow(() -> new IllegalArgumentException("Invoice not found with id: " + invoiceId));
+                .orElseThrow(() -> {
+                    log.error("Invoice not found with id: {}", invoiceId);
+                    return new IllegalArgumentException("Invoice not found with id: " + invoiceId);
+                });
 
-        if (invoice.getStatus() != InvoiceStatus.OPEN) {
-            throw new IllegalArgumentException("Invoice is not payable in its current status: " + invoice.getStatus());
-        }
+        // 2. Domain Layer logic: Business rules
+        invoiceDomain.pay(invoice, OffsetDateTime.now(clock));
 
-        PaymentAttempt attempt = new PaymentAttempt();
-        attempt.setInvoiceId(invoiceId);
-        attempt.setAmount(amount);
-        attempt.setProvider(provider);
-        attempt.setPayload(payload);
-        attempt.setStatus(PaymentStatus.SUCCESS);
-        attempt.setCreatedAt(OffsetDateTime.now(clock));
+        PaymentAttempt attempt = paymentDomain.createSuccessAttempt(
+                invoiceId, amount, provider, payload, OffsetDateTime.now(clock)
+        );
 
+        // 3. Persist
         attempt = paymentAttemptRepository.save(attempt);
-
-        invoice.setStatus(InvoiceStatus.PAID);
-        invoice.setPaidAt(OffsetDateTime.now(clock));
         invoiceRepository.save(invoice);
 
+        log.info("Payment successful for invoice ID: {}, attempt ID: {}", invoiceId, attempt.getId());
         return attempt;
     }
 }

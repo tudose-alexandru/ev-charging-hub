@@ -1,8 +1,9 @@
 package org.example.service;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.example.domain.SessionDomain;
 import org.example.entity.Session;
-import org.example.entity.enums.SessionStatus;
 import org.example.repository.SessionRepository;
 import org.example.service.interfaces.ISessionService;
 import org.springframework.stereotype.Service;
@@ -13,32 +14,35 @@ import java.time.OffsetDateTime;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class SessionService implements ISessionService {
 
     private final SessionRepository repository;
     private final Clock clock;
+    private final SessionDomain sessionDomain;
 
     @Override
     public Session openSession(Session session) {
-        session.setStatus(SessionStatus.OPEN);
-        if (session.getStartedAt() == null) {
-            session.setStartedAt(OffsetDateTime.now(clock));
-        }
-        session.setCreatedAt(OffsetDateTime.now(clock));
-        return repository.save(session);
+        log.info("Opening session for reservation ID: {}", session.getReservationId());
+        sessionDomain.open(session, OffsetDateTime.now(clock));
+        Session saved = repository.save(session);
+        log.info("Session opened with ID: {}", saved.getId());
+        return saved;
     }
 
     @Override
     public Session closeSession(Long sessionId, BigDecimal kwh, OffsetDateTime endedAt) {
+        log.info("Closing session ID: {} with kWh: {}", sessionId, kwh);
         Session session = repository.findById(sessionId)
-                .orElseThrow(() -> new IllegalArgumentException("Session not found with id: " + sessionId));
-        if (session.getStatus() == SessionStatus.CLOSED) {
-            throw new IllegalArgumentException("Session is already CLOSED and cannot be closed again");
-        }
-        session.setStatus(SessionStatus.CLOSED);
-        session.setKwh(kwh);
-        session.setEndedAt(endedAt != null ? endedAt : OffsetDateTime.now(clock));
+                .orElseThrow(() -> {
+                    log.error("Session not found with id: {}", sessionId);
+                    return new IllegalArgumentException("Session not found with id: " + sessionId);
+                });
+        
+        sessionDomain.close(session, kwh, endedAt, OffsetDateTime.now(clock));
 
-        return repository.save(session);
+        Session saved = repository.save(session);
+        log.info("Session ID: {} closed", sessionId);
+        return saved;
     }
 }

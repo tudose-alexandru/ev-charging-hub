@@ -1,6 +1,8 @@
 package org.example.service;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.example.domain.PricingRuleDomain;
 import org.example.entity.PricingRule;
 import org.example.repository.PricingRuleRepository;
 import org.example.service.interfaces.IPricingRuleService;
@@ -12,27 +14,36 @@ import java.math.RoundingMode;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class PricingRuleService implements IPricingRuleService {
 
     private final PricingRuleRepository repository;
+    private final PricingRuleDomain pricingRuleDomain;
 
     @Override
     public PricingRule create(PricingRule rule) {
+        log.info("Creating pricing rule for connector: {}, hour: {}", rule.getConnectorType(), rule.getHour());
+        pricingRuleDomain.validate(rule.getConnectorType(), rule.getHour(), rule.getPricePerKwh());
         return repository.save(rule);
     }
 
     @Override
     public PricingRule update(Long id, String connectorType, short hour, BigDecimal pricePerKwh) {
+        log.info("Updating pricing rule ID: {}", id);
         PricingRule existing = repository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Pricing rule not found with id: " + id));
-        existing.setConnectorType(connectorType);
-        existing.setHour(hour);
-        existing.setPricePerKwh(pricePerKwh);
+                .orElseThrow(() -> {
+                    log.error("Pricing rule not found with id: {}", id);
+                    return new IllegalArgumentException("Pricing rule not found with id: " + id);
+                });
+        
+        pricingRuleDomain.update(existing, connectorType, hour, pricePerKwh);
+        
         return repository.save(existing);
     }
 
     @Override
     public BigDecimal getPrice(String connectorType, short hour) {
+        log.debug("Fetching price for connector: {}, hour: {}", connectorType, hour);
         return repository
                 .findByConnectorTypeAndHour(connectorType, hour)
                 .map(PricingRule::getPricePerKwh)
@@ -42,9 +53,11 @@ public class PricingRuleService implements IPricingRuleService {
 
     @Override
     public void delete(Long id) {
+        log.info("Deleting pricing rule ID: {}", id);
         try {
             repository.deleteById(id);
         } catch (EmptyResultDataAccessException e) {
+            log.error("Failed to delete pricing rule ID: {}. Not found.", id);
             throw new IllegalArgumentException("Pricing rule not found with id: " + id);
         }
     }

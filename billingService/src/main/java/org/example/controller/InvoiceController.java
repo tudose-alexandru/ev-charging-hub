@@ -1,6 +1,7 @@
 package org.example.controller;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.example.dto.InvoiceCreateDTO;
 import org.example.dto.InvoiceDTO;
 import org.example.dto.PaymentAttemptDTO;
@@ -22,6 +23,7 @@ import java.util.stream.Collectors;
 @RequestMapping("/invoices")
 @RequiredArgsConstructor
 @Validated
+@Slf4j
 public class InvoiceController {
 
     private final IInvoiceService invoiceService;
@@ -31,6 +33,7 @@ public class InvoiceController {
 
     @GetMapping
     public ResponseEntity<List<InvoiceDTO>> list() {
+        log.info("REST request to get all invoices");
         List<InvoiceDTO> dtos = invoiceService.list().stream()
                 .map(invoiceMapper::toDTO)
                 .collect(Collectors.toList());
@@ -39,6 +42,7 @@ public class InvoiceController {
 
     @GetMapping("/{id}")
     public ResponseEntity<InvoiceDTO> getById(@PathVariable Long id) {
+        log.info("REST request to get invoice by ID: {}", id);
         Invoice invoice = invoiceService.getById(id);
         return ResponseEntity.ok(invoiceMapper.toDTOWithLines(invoice));
     }
@@ -48,6 +52,7 @@ public class InvoiceController {
             @PathVariable Long id,
             @RequestBody @Valid InvoiceCreateDTO request
     ) {
+        log.info("REST request to pay invoice ID: {} with amount: {} and provider: {}", id, request.amount(), request.provider());
         PaymentAttempt attempt = paymentService.payInvoice(
                 id,
                 request.amount(),
