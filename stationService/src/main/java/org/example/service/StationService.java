@@ -2,6 +2,7 @@ package org.example.service;
 
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import org.example.domain.StationDomain;
 import org.example.dto.StationAvailabilityDTO;
 import org.example.dto.StationCreateDTO;
 import org.example.dto.StationDTO;
@@ -22,6 +23,7 @@ public class StationService implements IStationService {
 
     private final StationRepository stationRepository;
     private final StationMapper stationMapper;
+    private final StationDomain stationDomain;
 
     @Override
     @Transactional(readOnly = true)
@@ -41,7 +43,7 @@ public class StationService implements IStationService {
     @Override
     @Transactional
     public StationDTO createStation(StationCreateDTO createDTO) {
-        StationEntity entity = stationMapper.toEntity(createDTO);
+        StationEntity entity = stationDomain.create(createDTO);
         StationEntity savedEntity = stationRepository.save(entity);
         return stationMapper.toDTO(savedEntity);
     }
@@ -50,20 +52,7 @@ public class StationService implements IStationService {
     @Transactional
     public StationDTO updateStation(Long id, StationUpdateDTO updateDTO) {
         StationEntity entity = findStationById(id);
-
-        if (updateDTO.name() != null) {
-            entity.setName(updateDTO.name());
-        }
-        if (updateDTO.latitude() != null) {
-            entity.setLatitude(updateDTO.latitude());
-        }
-        if (updateDTO.longitude() != null) {
-            entity.setLongitude(updateDTO.longitude());
-        }
-        if (updateDTO.location() != null) {
-            entity.setLocation(updateDTO.location());
-        }
-
+        stationDomain.update(entity, updateDTO);
         StationEntity updatedEntity = stationRepository.save(entity);
         return stationMapper.toDTO(updatedEntity);
     }
