@@ -2,6 +2,7 @@ package org.example.service;
 
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.example.domain.ConnectorDomain;
 import org.example.dto.ConnectorCreateDTO;
 import org.example.dto.ConnectorDTO;
@@ -22,6 +23,7 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
+@Slf4j
 public class ConnectorService implements IConnectorService {
 
     private final ConnectorRepository connectorRepository;
@@ -33,39 +35,47 @@ public class ConnectorService implements IConnectorService {
     @Override
     @Transactional
     public ConnectorDTO addConnectorToStation(Long stationId, ConnectorCreateDTO createDTO) {
+        log.info("Service: Adding connector to station: {}", stationId);
         StationEntity station = stationRepository.findById(stationId)
                 .orElseThrow(() -> new EntityNotFoundException("Station not found with id: " + stationId));
 
         ConnectorEntity connector = connectorDomain.create(createDTO, station);
         ConnectorEntity savedConnector = connectorRepository.save(connector);
+        log.info("Service: Connector created with id: {}", savedConnector.getId());
         return connectorMapper.toDTO(savedConnector);
     }
 
     @Override
     @Transactional
     public ConnectorDTO updateConnectorStatus(Long connectorId, ConnectorStatusUpdateDTO statusUpdateDTO) {
+        log.info("Service: Updating status for connector: {} to {}", connectorId, statusUpdateDTO.status());
         ConnectorEntity connector = findConnectorById(connectorId);
 
         StationAuditEntity audit = connectorDomain.updateStatus(connector, statusUpdateDTO.status());
 
         if (audit != null) {
             stationAuditRepository.save(audit);
+            log.info("Service: Audit record created for connector: {}", connectorId);
         }
 
         ConnectorEntity updatedConnector = connectorRepository.save(connector);
+        log.info("Service: Connector {} status updated successfully", connectorId);
         return connectorMapper.toDTO(updatedConnector);
     }
 
     @Override
     @Transactional(readOnly = true)
     public List<ConnectorDTO> getConnectorsByStation(Long stationId) {
+        log.info("Service: Getting connectors for station: {}", stationId);
         if (!stationRepository.existsById(stationId)) {
             throw new EntityNotFoundException("Station not found with id: " + stationId);
         }
 
-        return connectorRepository.findByStationId(stationId).stream()
+        List<ConnectorDTO> connectors = connectorRepository.findByStationId(stationId).stream()
                 .map(connectorMapper::toDTO)
                 .collect(Collectors.toList());
+        log.debug("Service: Found {} connectors for station: {}", connectors.size(), stationId);
+        return connectors;
     }
 
     private ConnectorEntity findConnectorById(Long id) {

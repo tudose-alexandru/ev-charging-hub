@@ -1,6 +1,7 @@
 package org.example.controller;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.example.dto.ConnectorDTO;
 import org.example.dto.ConnectorStatusUpdateDTO;
 import org.example.service.interfaces.IConnectorService;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/connectors")
 @RequiredArgsConstructor
+@Slf4j
 public class ConnectorController {
 
     private final IConnectorService connectorService;
@@ -18,7 +20,7 @@ public class ConnectorController {
     public ResponseEntity<ConnectorDTO> updateConnectorStatus(
             @PathVariable Long id,
             @RequestBody ConnectorStatusUpdateDTO statusUpdateDTO) {
-
+        log.info("Controller: PATCH /connectors/{}/status - Updating status to {}", id, statusUpdateDTO.status());
         ConnectorDTO updatedConnector = connectorService.updateConnectorStatus(id, statusUpdateDTO);
         return ResponseEntity.ok(updatedConnector);
     }
