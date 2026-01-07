@@ -1,6 +1,7 @@
 package org.example.controller;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.example.dto.CreateReservationDTO;
 import org.example.dto.ReservationDTO;
 import org.example.dto.SearchReservationsDTO;
@@ -18,24 +19,35 @@ import java.util.List;
 @RestController
 @RequestMapping("/reservations")
 @RequiredArgsConstructor
+@Slf4j
 public class ReservationController {
 
     private final ReservationService reservationService;
 
     @PostMapping
     public ResponseEntity<ReservationDTO> createReservation(@RequestBody CreateReservationDTO createReservationDTO) {
+        log.info("REST Request to create reservation for User: {}, Connector: {}",
+                createReservationDTO.getUserId(), createReservationDTO.getConnectorId());
+
         ReservationDTO reservation = reservationService.createReservation(createReservationDTO);
+
+        log.info("REST Response: Created reservation ID: {}", reservation.getId());
         return ResponseEntity.status(HttpStatus.CREATED).body(reservation);
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> cancelReservation(@PathVariable Long id) {
+        log.info("REST Request to cancel reservation ID: {}", id);
+
         reservationService.cancelReservation(id);
+
+        log.debug("REST Response: Cancellation successful for ID: {}", id);
         return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<ReservationDTO> getReservation(@PathVariable Long id) {
+        log.debug("REST Request to get reservation ID: {}", id);
         ReservationDTO reservation = reservationService.getReservation(id);
         return ResponseEntity.ok(reservation);
     }
@@ -48,6 +60,8 @@ public class ReservationController {
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) OffsetDateTime startDate,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) OffsetDateTime endDate) {
 
+        log.info("REST Request to search reservations [User: {}, Conn: {}, Status: {}]", userId, connectorId, status);
+
         SearchReservationsDTO searchDTO = SearchReservationsDTO.builder()
                 .userId(userId)
                 .connectorId(connectorId)
@@ -57,11 +71,13 @@ public class ReservationController {
                 .build();
 
         List<ReservationDTO> reservations = reservationService.searchReservations(searchDTO);
+        log.debug("REST Response: Found {} reservations", reservations.size());
         return ResponseEntity.ok(reservations);
     }
 
     @PostMapping("/validate")
     public ResponseEntity<Boolean> validateTimeslot(@RequestBody ValidateTimeslotDTO validateTimeslotDTO) {
+        log.debug("REST Request to validate timeslot for Connector: {}", validateTimeslotDTO.getConnectorId());
         boolean isValid = reservationService.validateTimeslot(validateTimeslotDTO);
         return ResponseEntity.ok(isValid);
     }
