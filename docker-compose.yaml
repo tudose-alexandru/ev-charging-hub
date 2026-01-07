@@ -36,6 +36,32 @@ services:
         condition: service_started
 
 
+  dev-gatewayserver:
+    build: ./gatewayserver
+    image: ev-charging-hub/gatewayserver:${GATEWAY_VERSION}
+    ports:
+      - "8071:8072"
+    networks:
+      - microservices-network
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
+    volumes:
+      - ./gateway-backend.json:/secrets/gateway-backend.json
+    depends_on:
+      zipkin:
+        condition: service_started
+      eurekaserver:
+        condition: service_healthy
+      billing-service:
+        condition: service_started
+      station-service:
+        condition: service_started
+      reservation-service:
+        condition: service_started
+
+
   eurekaserver:
     build: ./eurekaserver
     image: ev-charging-hub/eurekaserver:${EUREKA_VERSION}
@@ -121,6 +147,8 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${STATION_DB}
       SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
       SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+    deploy:
+      replicas: 2
     depends_on:
       db:
         condition: service_started
