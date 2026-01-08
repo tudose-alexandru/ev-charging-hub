@@ -16,6 +16,10 @@ import java.time.Clock;
 import java.time.OffsetDateTime;
 import java.util.List;
 
+/**
+ * Implementation of {@link IInvoiceService}.
+ * Provides functionality for creating, retrieving, and cancelling invoices.
+ */
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -26,6 +30,9 @@ public class InvoiceService implements IInvoiceService {
     private final IPricingRuleService pricingRuleService;
     private final InvoiceDomain invoiceDomain;
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Transactional
     public Invoice createFromSession(Session session) {
@@ -44,6 +51,10 @@ public class InvoiceService implements IInvoiceService {
         return saved;
     }
 
+    /**
+     * {@inheritDoc}
+     */
+    @Override
     @Transactional
     public Invoice cancel(Long id) {
         log.info("Cancelling invoice ID: {}", id);
@@ -54,12 +65,18 @@ public class InvoiceService implements IInvoiceService {
         return saved;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public List<Invoice> list() {
         log.debug("Listing all invoices");
         return invoiceRepository.findAll();
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Invoice getById(Long id) {
         log.debug("Getting invoice by ID: {}", id);

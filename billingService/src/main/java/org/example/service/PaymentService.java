@@ -16,6 +16,10 @@ import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.OffsetDateTime;
 
+/**
+ * Implementation of {@link IPaymentService}.
+ * Processes payments for invoices by coordinating between the repository and domain services.
+ */
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -27,6 +31,9 @@ public class PaymentService implements IPaymentService {
     private final InvoiceDomain invoiceDomain;
     private final PaymentDomain paymentDomain;
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Transactional
     public PaymentAttempt payInvoice(Long invoiceId, BigDecimal amount, String provider, String payload) {

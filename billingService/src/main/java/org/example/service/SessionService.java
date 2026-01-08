@@ -12,6 +12,10 @@ import java.math.BigDecimal;
 import java.time.Clock;
 import java.time.OffsetDateTime;
 
+/**
+ * Implementation of {@link ISessionService}.
+ * Manages the lifecycle of charging sessions by interacting with the repository and domain logic.
+ */
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -21,6 +25,9 @@ public class SessionService implements ISessionService {
     private final Clock clock;
     private final SessionDomain sessionDomain;
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Session openSession(Session session) {
         log.info("Opening session for reservation ID: {}", session.getReservationId());
@@ -30,6 +37,9 @@ public class SessionService implements ISessionService {
         return saved;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public Session closeSession(Long sessionId, BigDecimal kwh, OffsetDateTime endedAt) {
         log.info("Closing session ID: {} with kWh: {}", sessionId, kwh);
