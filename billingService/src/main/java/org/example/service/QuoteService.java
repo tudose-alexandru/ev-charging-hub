@@ -9,6 +9,10 @@ import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
+/**
+ * Implementation of {@link IQuoteService}.
+ * Provides cost estimations for charging based on current pricing rules.
+ */
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -16,6 +20,9 @@ public class QuoteService implements IQuoteService {
 
     private final IPricingRuleService pricingRuleService;
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public BigDecimal quote(String connectorType, short hour, BigDecimal kwh) {
         log.debug("Generating quote for connector: {}, hour: {}, kWh: {}", connectorType, hour, kwh);

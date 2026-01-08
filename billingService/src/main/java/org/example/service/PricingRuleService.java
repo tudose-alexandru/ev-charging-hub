@@ -12,6 +12,10 @@ import org.springframework.dao.EmptyResultDataAccessException;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
+/**
+ * Implementation of {@link IPricingRuleService}.
+ * Handles the persistence and retrieval of pricing rules.
+ */
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -20,6 +24,9 @@ public class PricingRuleService implements IPricingRuleService {
     private final PricingRuleRepository repository;
     private final PricingRuleDomain pricingRuleDomain;
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public PricingRule create(PricingRule rule) {
         log.info("Creating pricing rule for connector: {}, hour: {}", rule.getConnectorType(), rule.getHour());
@@ -27,6 +34,9 @@ public class PricingRuleService implements IPricingRuleService {
         return repository.save(rule);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public PricingRule update(Long id, String connectorType, short hour, BigDecimal pricePerKwh) {
         log.info("Updating pricing rule ID: {}", id);
@@ -41,6 +51,9 @@ public class PricingRuleService implements IPricingRuleService {
         return repository.save(existing);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public BigDecimal getPrice(String connectorType, short hour) {
         log.debug("Fetching price for connector: {}, hour: {}", connectorType, hour);
@@ -51,6 +64,9 @@ public class PricingRuleService implements IPricingRuleService {
                 .setScale(2, RoundingMode.HALF_UP);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public void delete(Long id) {
         log.info("Deleting pricing rule ID: {}", id);
