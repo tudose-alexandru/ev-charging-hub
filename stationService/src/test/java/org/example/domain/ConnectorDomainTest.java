@@ -104,14 +104,14 @@ class ConnectorDomainTest {
     }
 
     @Test
-    void updateStatus_ShouldHandleTransitionToCharging() {
+    void updateStatus_ShouldHandleTransitionToInUse() {
         connectorEntity.setStation(stationEntity);
         connectorEntity.setStatus(ConnectorStatus.AVAILABLE);
 
         StationAuditEntity audit = connectorDomain.updateStatus(connectorEntity, ConnectorStatus.IN_USE);
 
         assertThat(audit.getOldStatus()).isEqualTo("AVAILABLE");
-        assertThat(audit.getNewStatus()).isEqualTo("CHARGING");
+        assertThat(audit.getNewStatus()).isEqualTo("IN_USE");
         assertThat(connectorEntity.getStatus()).isEqualTo(ConnectorStatus.IN_USE);
     }
 
@@ -122,7 +122,7 @@ class ConnectorDomainTest {
 
         StationAuditEntity audit = connectorDomain.updateStatus(connectorEntity, ConnectorStatus.FAULTED);
 
-        assertThat(audit.getOldStatus()).isEqualTo("CHARGING");
+        assertThat(audit.getOldStatus()).isEqualTo("IN_USE");
         assertThat(audit.getNewStatus()).isEqualTo("FAULTED");
         assertThat(connectorEntity.getStatus()).isEqualTo(ConnectorStatus.FAULTED);
     }
