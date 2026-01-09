@@ -50,11 +50,11 @@ class InvoiceServiceTest {
         session.setEndedAt(OffsetDateTime.now());
         
         Invoice invoice = new Invoice();
-        when(pricingRuleService.getPrice(anyString(), anyShort())).thenReturn(BigDecimal.ONE);
+        when(pricingRuleService.getPrice(anyString(), anyShort(), any())).thenReturn(BigDecimal.ONE);
         when(invoiceDomain.create(eq(100L), eq("EUR"), any())).thenReturn(invoice);
         when(invoiceRepository.save(invoice)).thenReturn(invoice);
         
-        Invoice result = service.createFromSession(session);
+        Invoice result = service.createFromSession(session, null);
         
         assertNotNull(result);
         verify(invoiceDomain).addLine(eq(invoice), anyShort(), eq(BigDecimal.TEN), eq(BigDecimal.ONE));

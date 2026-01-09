@@ -22,12 +22,16 @@ public class QuoteController {
     private final IQuoteService quoteService;
 
     @PostMapping
-    public ResponseEntity<QuoteDTO> quote(@RequestBody @Valid QuoteCreateDTO request) {
-        log.info("REST request to get quote for request: {}", request);
+    public ResponseEntity<QuoteDTO> quote(
+            @RequestBody @Valid QuoteCreateDTO request,
+            @RequestHeader(value = "X-Client-Region", required = false) String region
+    ) {
+        log.info("REST request to get quote for request: {} and region: {}", request, region);
         BigDecimal total = quoteService.quote(
                 request.connectorType(),
                 request.hour(),
-                request.kwh()
+                request.kwh(),
+                region
         );
         return ResponseEntity.ok(new QuoteDTO(total));
     }

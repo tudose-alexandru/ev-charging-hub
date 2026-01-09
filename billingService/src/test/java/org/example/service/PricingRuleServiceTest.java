@@ -66,7 +66,7 @@ class PricingRuleServiceTest {
         PricingRule rule = PricingRule.builder().pricePerKwh(BigDecimal.TEN).build();
         when(repository.findByConnectorTypeAndHour("AC", (short)10)).thenReturn(Optional.of(rule));
         
-        BigDecimal price = service.getPrice("AC", (short)10);
+        BigDecimal price = service.getPrice("AC", (short)10, null);
         
         assertEquals(new BigDecimal("10.00"), price);
     }
@@ -75,9 +75,19 @@ class PricingRuleServiceTest {
     void getPrice_ShouldReturnZero_WhenNotFound() {
         when(repository.findByConnectorTypeAndHour("AC", (short)10)).thenReturn(Optional.empty());
         
-        BigDecimal price = service.getPrice("AC", (short)10);
+        BigDecimal price = service.getPrice("AC", (short)10, null);
         
         assertEquals(new BigDecimal("0.00"), price);
+    }
+
+    @Test
+    void getPrice_ShouldApplyConversion_ForRoRegion() {
+        PricingRule rule = PricingRule.builder().pricePerKwh(BigDecimal.ONE).build();
+        when(repository.findByConnectorTypeAndHour("AC", (short)10)).thenReturn(Optional.of(rule));
+
+        BigDecimal price = service.getPrice("AC", (short)10, "ro");
+
+        assertEquals(new BigDecimal("4.97"), price);
     }
 
     @Test

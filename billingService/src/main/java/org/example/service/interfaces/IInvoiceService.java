@@ -19,9 +19,10 @@ public interface IInvoiceService {
      * Calculates the total cost using the session's energy consumption and applicable pricing.
      *
      * @param session the completed charging session
+     * @param region the client region from X-Client-Region header
      * @return the generated invoice entity
      */
-    Invoice createFromSession(Session session);
+    Invoice createFromSession(Session session, String region);
 
     /**
      * Retrieves all invoices present in the system.
