@@ -33,13 +33,14 @@ public interface IPricingRuleService {
     PricingRule update(Long id, String connectorType, short hour, BigDecimal pricePerKwh);
 
     /**
-     * Retrieves the applicable price for a specific connector and time.
+     * Retrieves the applicable price for a specific connector, time, and region.
      *
      * @param connectorType the type of charging connector
      * @param hour          the hour of the day
+     * @param region        the client region for currency conversion
      * @return the price per kWh as a BigDecimal
      */
-    BigDecimal getPrice(String connectorType, short hour);
+    BigDecimal getPrice(String connectorType, short hour, String region);
 
     /**
      * Removes a pricing rule from the system.

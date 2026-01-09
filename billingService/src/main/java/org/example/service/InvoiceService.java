@@ -35,19 +35,29 @@ public class InvoiceService implements IInvoiceService {
      */
     @Override
     @Transactional
-    public Invoice createFromSession(Session session) {
-        log.info("Creating invoice for session ID: {}", session.getId());
+    public Invoice createFromSession(Session session, String region) {
+        log.info("Creating invoice for session ID: {} in region: {}", session.getId(), region);
         BigDecimal kwh = session.getKwh() != null ? session.getKwh() : BigDecimal.ZERO;
         short hour = (short) ((session.getEndedAt() != null ? session.getEndedAt() : OffsetDateTime.now(clock)).getHour());
         String connectorType = "DEFAULT";
 
-        BigDecimal pricePerKwh = pricingRuleService.getPrice(connectorType, hour);
-        
-        Invoice invoice = invoiceDomain.create(session.getId(), "EUR", OffsetDateTime.now(clock));
-        invoiceDomain.addLine(invoice, hour, kwh, pricePerKwh);
+        BigDecimal convertedPrice = pricingRuleService.getPrice(connectorType, hour, region);
+
+        String currency = "EUR";
+        if (region != null) {
+            currency = switch (region.toLowerCase()) {
+                case "ro-ro", "ro" -> "RON";
+                case "en-us", "us" -> "USD";
+                case "en-gb", "gb" -> "GBP";
+                default -> "EUR";
+            };
+        }
+
+        Invoice invoice = invoiceDomain.create(session.getId(), currency, OffsetDateTime.now(clock));
+        invoiceDomain.addLine(invoice, hour, kwh, convertedPrice);
 
         Invoice saved = invoiceRepository.save(invoice);
-        log.info("Invoice created: {} for session: {}", saved.getId(), session.getId());
+        log.info("Invoice created: {} for session: {} with currency: {}", saved.getId(), session.getId(), currency);
         return saved;
     }
 

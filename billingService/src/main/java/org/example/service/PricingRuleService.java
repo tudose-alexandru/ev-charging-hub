@@ -55,13 +55,25 @@ public class PricingRuleService implements IPricingRuleService {
      * {@inheritDoc}
      */
     @Override
-    public BigDecimal getPrice(String connectorType, short hour) {
-        log.debug("Fetching price for connector: {}, hour: {}", connectorType, hour);
-        return repository
+    public BigDecimal getPrice(String connectorType, short hour, String region) {
+        log.debug("Fetching price for connector: {}, hour: {}, region: {}", connectorType, hour, region);
+        BigDecimal pricePerKwh = repository
                 .findByConnectorTypeAndHour(connectorType, hour)
                 .map(PricingRule::getPricePerKwh)
-                .orElse(BigDecimal.ZERO)
-                .setScale(2, RoundingMode.HALF_UP);
+                .orElse(BigDecimal.ZERO);
+
+        BigDecimal rate = BigDecimal.ONE;
+
+        if (region != null) {
+            rate = switch (region.toLowerCase()) {
+                case "ro-ro", "ro" -> new BigDecimal("4.97"); // Placeholder: 1 EUR = 4.97 RON
+                case "en-us", "us" -> new BigDecimal("1.09"); // Placeholder: 1 EUR = 1.09 USD
+                case "en-gb", "gb" -> new BigDecimal("0.83"); // Placeholder: 1 EUR = 0.83 GBP
+                default -> BigDecimal.ONE;
+            };
+        }
+
+        return pricePerKwh.multiply(rate).setScale(2, RoundingMode.HALF_UP);
     }
 
     /**

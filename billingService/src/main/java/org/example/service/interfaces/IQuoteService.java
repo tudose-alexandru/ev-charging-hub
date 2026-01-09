@@ -12,12 +12,13 @@ import java.math.BigDecimal;
 public interface IQuoteService {
 
     /**
-     * Calculates an estimated cost for a given energy amount.
+     * Calculates an estimated cost for a given energy amount and region.
      *
      * @param connectorType the type of charging connector
      * @param hour          the hour for which the quote is requested
      * @param kwh           the amount of energy to be quoted
+     * @param region        the client region for currency conversion
      * @return the total estimated price
      */
-    BigDecimal quote(String connectorType, short hour, BigDecimal kwh);
+    BigDecimal quote(String connectorType, short hour, BigDecimal kwh, String region);
 }

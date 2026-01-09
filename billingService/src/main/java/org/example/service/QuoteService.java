@@ -24,9 +24,9 @@ public class QuoteService implements IQuoteService {
      * {@inheritDoc}
      */
     @Override
-    public BigDecimal quote(String connectorType, short hour, BigDecimal kwh) {
-        log.debug("Generating quote for connector: {}, hour: {}, kWh: {}", connectorType, hour, kwh);
-        BigDecimal pricePerKwh = pricingRuleService.getPrice(connectorType, hour);
+    public BigDecimal quote(String connectorType, short hour, BigDecimal kwh, String region) {
+        log.debug("Generating quote for connector: {}, hour: {}, kWh: {}, region: {}", connectorType, hour, kwh, region);
+        BigDecimal pricePerKwh = pricingRuleService.getPrice(connectorType, hour, region);
         BigDecimal total = pricePerKwh
                 .multiply(kwh != null ? kwh : BigDecimal.ZERO)
                 .setScale(2, RoundingMode.HALF_UP);

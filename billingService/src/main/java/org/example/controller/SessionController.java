@@ -37,15 +37,19 @@ public class SessionController {
     }
 
     @PostMapping("/{id}/close")
-    public ResponseEntity<InvoiceDTO> closeAndBill(@PathVariable("id") Long id, @RequestBody @Valid SessionCloseDTO request) {
-        log.info("REST request to close session ID: {} with request: {}", id, request);
+    public ResponseEntity<InvoiceDTO> closeAndBill(
+            @PathVariable("id") Long id,
+            @RequestBody @Valid SessionCloseDTO request,
+            @RequestHeader(value = "X-Client-Region", required = false) String region
+    ) {
+        log.info("REST request to close session ID: {} with request: {} and region: {}", id, request, region);
         Session closed = sessionService.closeSession(
                 id,
                 request.kwh(),
                 request.endedAt()
         );
 
-        var invoice = invoiceService.createFromSession(closed);
+        var invoice = invoiceService.createFromSession(closed, region);
         return ResponseEntity.ok(invoiceMapper.toDTO(invoice));
     }
 }
