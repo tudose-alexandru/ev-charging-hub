@@ -41,8 +41,7 @@ management:
 logging:
   level:
     org:
-      example:
-        secretary: INFO
+      example: INFO
 
 build:
-  version: ${COURSES_VERSION:local}
+  version: ${STATION_VERSION:local}

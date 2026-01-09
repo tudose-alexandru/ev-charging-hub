@@ -65,5 +65,5 @@ logging:
         gatewayserver: INFO
 
 build:
-  version: ${COURSES_VERSION:local}
+  version: ${GATEWAY_VERSION:local}
 
