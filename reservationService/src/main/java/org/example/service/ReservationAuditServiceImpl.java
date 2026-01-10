@@ -14,6 +14,10 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Implementation of {@link ReservationAuditService}.
+ * Handles the persistence and retrieval of reservation audit logs.
+ */
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -23,6 +27,9 @@ public class ReservationAuditServiceImpl implements ReservationAuditService {
     private final ReservationAuditMapper reservationAuditMapper;
     private final ReservationAuditDomain reservationAuditDomain;
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Transactional
     public void createAudit(Long reservationId, String oldStatus, String newStatus) {
@@ -33,6 +40,9 @@ public class ReservationAuditServiceImpl implements ReservationAuditService {
         log.debug("Service: Audit record saved for Reservation ID: {}", reservationId);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public List<ReservationAuditDTO> getAuditHistory(Long reservationId) {
         log.debug("Service: Fetching audit history for Reservation ID: {}", reservationId);

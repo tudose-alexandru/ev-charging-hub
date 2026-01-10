@@ -22,6 +22,10 @@ import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Implementation of {@link ReservationService}.
+ * Orchestrates reservation creation, cancellation, and searches.
+ */
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -33,6 +37,9 @@ public class ReservationServiceImpl implements ReservationService {
     private final ReservationAuditService reservationAuditService;
     private final ReservationDomain reservationDomain; // Injectat nou
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Transactional
     public ReservationDTO createReservation(CreateReservationDTO createDTO) {
@@ -69,6 +76,9 @@ public class ReservationServiceImpl implements ReservationService {
         return reservationMapper.toDTO(savedEntity);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Transactional
     public void cancelReservation(Long id) {
@@ -92,6 +102,9 @@ public class ReservationServiceImpl implements ReservationService {
         log.info("Service: Reservation ID: {} successfully cancelled", id);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public ReservationDTO getReservation(Long id) {
         ReservationEntity entity = reservationRepository.findById(id)
@@ -100,6 +113,9 @@ public class ReservationServiceImpl implements ReservationService {
         return reservationMapper.toDTO(entity);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public List<ReservationDTO> searchReservations(SearchReservationsDTO searchDTO) {
         log.debug("Service: Searching reservations with criteria: {}", searchDTO);
@@ -117,6 +133,9 @@ public class ReservationServiceImpl implements ReservationService {
                 .collect(Collectors.toList());
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public boolean validateTimeslot(ValidateTimeslotDTO validateDTO) {
         log.debug("Service: Validating timeslot connector: {}, start: {}, end: {}",

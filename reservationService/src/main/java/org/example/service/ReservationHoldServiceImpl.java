@@ -17,6 +17,10 @@ import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Implementation of {@link ReservationHoldService}.
+ * Manages the lifecycle of reservation holds, including creation, release, and cleanup.
+ */
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -27,6 +31,9 @@ public class ReservationHoldServiceImpl implements ReservationHoldService {
     private final ReservationHoldMapper reservationHoldMapper;
     private final ReservationHoldDomain reservationHoldDomain; // Injectam Domain-ul
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Transactional
     public ReservationHoldDTO createHold(CreateReservationHoldDTO createDTO) {
@@ -65,6 +72,9 @@ public class ReservationHoldServiceImpl implements ReservationHoldService {
         return reservationHoldMapper.toDTO(savedEntity);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Transactional
     public void releaseHold(Long id) {
@@ -77,6 +87,9 @@ public class ReservationHoldServiceImpl implements ReservationHoldService {
         }
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public ReservationHoldDTO getHold(Long id) {
         return reservationHoldRepository.findById(id)
@@ -84,6 +97,9 @@ public class ReservationHoldServiceImpl implements ReservationHoldService {
                 .orElseThrow(() -> new RuntimeException("Reservation hold not found with id: " + id));
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     public List<ReservationHoldDTO> getHoldsByUser(Long userId) {
         return reservationHoldRepository.findByUserId(userId).stream()
@@ -91,6 +107,9 @@ public class ReservationHoldServiceImpl implements ReservationHoldService {
                 .collect(Collectors.toList());
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Transactional
     public void cleanupExpiredHolds() {
