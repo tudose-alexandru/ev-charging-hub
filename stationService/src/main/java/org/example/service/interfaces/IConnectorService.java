@@ -6,21 +6,41 @@ import org.example.dto.ConnectorStatusUpdateDTO;
 
 import java.util.List;
 
+/**
+ * Service interface for connector management.
+ * Handles operations related to charging connectors, including addition to stations and status updates.
+ *
+ * @author Alexandru Tudose
+ * @version 1.0
+ */
 public interface IConnectorService {
 
     /**
-     * Corespunde cu: POST /stations/{id}/connectors
+     * Adds a new connector to an existing charging station.
+     *
+     * @param stationId the unique identifier of the station
+     * @param createDTO the data transfer object containing connector details
+     * @return the created connector DTO
+     * @throws jakarta.persistence.EntityNotFoundException if the station is not found
      */
     ConnectorDTO addConnectorToStation(Long stationId, ConnectorCreateDTO createDTO);
 
     /**
-     * Corespunde cu: PATCH /connectors/{id}/status
-     * (Această metodă ar trebui să se ocupe și de crearea StationAuditEntity)
+     * Updates the operational status of a specific connector and creates an audit record.
+     *
+     * @param connectorId the unique identifier of the connector
+     * @param statusUpdateDTO the data transfer object containing the new status
+     * @return the updated connector DTO
+     * @throws jakarta.persistence.EntityNotFoundException if the connector is not found
      */
     ConnectorDTO updateConnectorStatus(Long connectorId, ConnectorStatusUpdateDTO statusUpdateDTO);
 
     /**
-     * Corespunde cu: GET /stations/{id}/connectors
+     * Retrieves all connectors associated with a specific charging station.
+     *
+     * @param stationId the unique identifier of the station
+     * @return a list of connector DTOs
+     * @throws jakarta.persistence.EntityNotFoundException if the station is not found
      */
     List<ConnectorDTO> getConnectorsByStation(Long stationId);
 }

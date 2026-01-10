@@ -21,6 +21,10 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Implementation of {@link IConnectorService}.
+ * Manages the connectors and their status within a charging station.
+ */
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -32,6 +36,9 @@ public class ConnectorService implements IConnectorService {
     private final ConnectorMapper connectorMapper;
     private final ConnectorDomain connectorDomain;
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Transactional
     public ConnectorDTO addConnectorToStation(Long stationId, ConnectorCreateDTO createDTO) {
@@ -45,6 +52,9 @@ public class ConnectorService implements IConnectorService {
         return connectorMapper.toDTO(savedConnector);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Transactional
     public ConnectorDTO updateConnectorStatus(Long connectorId, ConnectorStatusUpdateDTO statusUpdateDTO) {
@@ -63,6 +73,9 @@ public class ConnectorService implements IConnectorService {
         return connectorMapper.toDTO(updatedConnector);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Transactional(readOnly = true)
     public List<ConnectorDTO> getConnectorsByStation(Long stationId) {
