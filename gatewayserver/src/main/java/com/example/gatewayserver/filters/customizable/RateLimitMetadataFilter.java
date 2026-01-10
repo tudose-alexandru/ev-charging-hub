@@ -81,12 +81,14 @@ public class RateLimitMetadataFilter implements GlobalFilter {
         });
 
         if (!probe.allowed()) {
+            log.warn("Rate limit exceeded for token: {}. Remaining: {}. Reset at: {}", token, probe.remaining(), probe.resetEpochSec());
             long retryAfter = Math.max(0, probe.resetEpochSec() - now);
             exchange.getResponse().getHeaders().set("Retry-After", String.valueOf(retryAfter));
             exchange.getResponse().setStatusCode(org.springframework.http.HttpStatus.TOO_MANY_REQUESTS);
             return exchange.getResponse().setComplete();
         }
 
+        log.debug("Rate limit for token: {}. Remaining: {}. Reset at: {}", token, probe.remaining(), probe.resetEpochSec());
         return chain.filter(exchange).then();
     }
 }

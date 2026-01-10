@@ -18,6 +18,10 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.stream.Collectors;
 
+/**
+ * Implementation of {@link IStationService}.
+ * Manages the charging stations and provides information about their availability.
+ */
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -27,6 +31,9 @@ public class StationService implements IStationService {
     private final StationMapper stationMapper;
     private final StationDomain stationDomain;
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Transactional(readOnly = true)
     public List<StationDTO> listStations() {
@@ -38,6 +45,9 @@ public class StationService implements IStationService {
         return stations;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Transactional(readOnly = true)
     public StationDTO getStationById(Long id) {
@@ -46,6 +56,9 @@ public class StationService implements IStationService {
         return stationMapper.toDTO(entity);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Transactional
     public StationDTO createStation(StationCreateDTO createDTO) {
@@ -56,6 +69,9 @@ public class StationService implements IStationService {
         return stationMapper.toDTO(savedEntity);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Transactional
     public StationDTO updateStation(Long id, StationUpdateDTO updateDTO) {
@@ -67,6 +83,9 @@ public class StationService implements IStationService {
         return stationMapper.toDTO(updatedEntity);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Transactional(readOnly = true)
     public StationAvailabilityDTO getStationAvailability(Long id) {

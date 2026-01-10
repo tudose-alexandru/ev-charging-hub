@@ -1,4 +1,4 @@
-# EV Charging hub
+# ev-charging-hub
 
 Main team (TW):
 - Iosif Alexandru-Cristian (Iofise)
