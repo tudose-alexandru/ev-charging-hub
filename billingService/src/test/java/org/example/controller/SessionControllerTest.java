@@ -51,6 +51,28 @@ class SessionControllerTest {
     private ObjectMapper objectMapper;
 
     @Test
+    void initializeFromReservation_WithCorrectVersion_ShouldReturnOk() throws Exception {
+        Long reservationId = 123L;
+        Session session = new Session();
+        SessionDTO responseDTO = SessionDTO.builder().reservationId(reservationId).build();
+
+        when(sessionService.initializeFromReservation(reservationId)).thenReturn(session);
+        when(sessionMapper.toDTO(session)).thenReturn(responseDTO);
+
+        mockMvc.perform(post("/sessions/initialize-from-reservation/{reservationId}", reservationId)
+                        .header("X-Api-Version", "2"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.reservationId").value(reservationId));
+    }
+
+    @Test
+    void initializeFromReservation_WithoutVersion_ShouldReturnNotFound() throws Exception {
+        Long reservationId = 123L;
+        mockMvc.perform(post("/sessions/initialize-from-reservation/{reservationId}", reservationId))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
     void openSession_ShouldReturnSessionDTO() throws Exception {
         SessionCreateDTO request = new SessionCreateDTO(100L, 1L);
         Session session = new Session();

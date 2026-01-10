@@ -24,6 +24,14 @@ public interface ISessionService {
     Session openSession(Session session);
 
     /**
+     * Initializes a new charging session from an existing reservation.
+     *
+     * @param reservationId the unique identifier of the reservation
+     * @return the persisted session entity
+     */
+    Session initializeFromReservation(Long reservationId);
+
+    /**
      * Finalizes an active charging session.
      * Updates the session with the total energy consumed and the end time.
      *

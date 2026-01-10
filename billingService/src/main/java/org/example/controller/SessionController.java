@@ -36,6 +36,13 @@ public class SessionController {
         return ResponseEntity.ok(sessionMapper.toDTO(saved));
     }
 
+    @PostMapping(value = "/initialize-from-reservation/{reservationId}", headers = "X-Api-Version=2")
+    public ResponseEntity<SessionDTO> initializeFromReservation(@PathVariable Long reservationId) {
+        log.info("REST request to initialize session from reservation ID: {}", reservationId);
+        Session saved = sessionService.initializeFromReservation(reservationId);
+        return ResponseEntity.ok(sessionMapper.toDTO(saved));
+    }
+
     @PostMapping("/{id}/close")
     public ResponseEntity<InvoiceDTO> closeAndBill(
             @PathVariable("id") Long id,
