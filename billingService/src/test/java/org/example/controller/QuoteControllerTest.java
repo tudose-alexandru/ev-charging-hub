@@ -41,7 +41,7 @@ class QuoteControllerTest {
         QuoteCreateDTO request = new QuoteCreateDTO("TYPE_2", (short) 10, new BigDecimal("15.5"));
         BigDecimal expectedTotal = new BigDecimal("7.75");
 
-        when(quoteService.quote(anyString(), anyShort(), any(BigDecimal.class))).thenReturn(expectedTotal);
+        when(quoteService.quote(anyString(), anyShort(), any(BigDecimal.class), any())).thenReturn(expectedTotal);
 
         mockMvc.perform(post("/quote")
                         .contentType(MediaType.APPLICATION_JSON)
