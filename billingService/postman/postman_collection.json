@@ -226,12 +226,105 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "Sessions - Initialize from Reservation (v2)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-Api-Version",
+            "value": "2"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/sessions/initialize-from-reservation/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "sessions",
+            "initialize-from-reservation",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Analytics - Station Revenue (v2)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Api-Version",
+            "value": "2"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/analytics/stations/1/revenue",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "analytics",
+            "stations",
+            "1",
+            "revenue"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Sessions - Initialize from Reservation (MISSING VERSION)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/sessions/initialize-from-reservation/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "sessions",
+            "initialize-from-reservation",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Analytics - Station Revenue (v1 - WRONG VERSION)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-Api-Version",
+            "value": "1"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/analytics/stations/1/revenue",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "analytics",
+            "stations",
+            "1",
+            "revenue"
+          ]
+        }
+      },
+      "response": []
     }
   ],
   "variable": [
     {
       "key": "baseUrl",
-      "value": "http://localhost:8072/billing"
+      "value": "http://localhost:8071/billing"
     }
   ]
 }

@@ -24,6 +24,7 @@ public class SessionService implements ISessionService {
     private final SessionRepository repository;
     private final Clock clock;
     private final SessionDomain sessionDomain;
+    private final org.example.client.ReservationClient reservationClient;
 
     /**
      * {@inheritDoc}
@@ -35,6 +36,22 @@ public class SessionService implements ISessionService {
         Session saved = repository.save(session);
         log.info("Session opened with ID: {}", saved.getId());
         return saved;
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public Session initializeFromReservation(Long reservationId) {
+        log.info("Initializing session from reservation ID: {}", reservationId);
+        org.example.dto.ReservationDTO reservation = reservationClient.getReservationById(reservationId);
+        
+        Session session = Session.builder()
+                .reservationId(reservation.getId())
+                .connectorId(reservation.getConnectorId())
+                .build();
+        
+        return openSession(session);
     }
 
     /**

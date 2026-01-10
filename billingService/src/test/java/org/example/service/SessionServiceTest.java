@@ -27,6 +27,8 @@ class SessionServiceTest {
     private SessionDomain sessionDomain;
     @Mock
     private Clock clock;
+    @Mock
+    private org.example.client.ReservationClient reservationClient;
 
     @InjectMocks
     private SessionService service;
@@ -35,6 +37,26 @@ class SessionServiceTest {
     void setUp() {
         lenient().when(clock.getZone()).thenReturn(ZoneId.of("UTC"));
         lenient().when(clock.instant()).thenReturn(Instant.parse("2026-01-03T12:00:00Z"));
+    }
+
+    @Test
+    void initializeFromReservation_ShouldFetchReservationAndOpenSession() {
+        Long reservationId = 123L;
+        org.example.dto.ReservationDTO reservationDTO = org.example.dto.ReservationDTO.builder()
+                .id(reservationId)
+                .connectorId(456L)
+                .build();
+        
+        when(reservationClient.getReservationById(reservationId)).thenReturn(reservationDTO);
+        when(repository.save(any(Session.class))).thenAnswer(i -> i.getArguments()[0]);
+
+        Session result = service.initializeFromReservation(reservationId);
+
+        assertNotNull(result);
+        assertEquals(reservationId, result.getReservationId());
+        assertEquals(456L, result.getConnectorId());
+        verify(reservationClient).getReservationById(reservationId);
+        verify(repository).save(any(Session.class));
     }
 
     @Test
