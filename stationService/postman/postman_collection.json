@@ -1,0 +1,331 @@
+{
+	"info": {
+		"_postman_id": "c44c38c3-2bfc-4c79-a41b-d3be82e50648",
+		"name": "EV Charging Hub - Station Service",
+		"description": "Colectie de teste pentru modulul Station Service prin API Gateway",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46365948",
+		"_collection_link": "https://tudosealexandru.postman.co/workspace/Tudose-Alexandru's-Workspace~3e8a1009-e32e-4ea1-83a5-3c122bb3291d/collection/46365948-c44c38c3-2bfc-4c79-a41b-d3be82e50648?action=share&source=collection_link&creator=46365948"
+	},
+	"item": [
+		{
+			"name": "1. Stations",
+			"item": [
+				{
+					"name": "Create Station",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Statia Unirii 1\",\n    \"latitude\": 44.4268,\n    \"longitude\": 26.1025,\n    \"location\": \"Piata Unirii, Bucuresti\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/stations",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"stations"
+							]
+						},
+						"description": "Creeaza o statie noua. Foloseste StationCreateDTO."
+					},
+					"response": []
+				},
+				{
+					"name": "List All Stations",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/stations",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"stations"
+							]
+						},
+						"description": "Returneaza lista tuturor statiilor."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Station By ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/stations/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"stations",
+								"1"
+							]
+						},
+						"description": "Returneaza detalii despre o statie specifica."
+					},
+					"response": []
+				},
+				{
+					"name": "Update Station (Patch)",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Statia Unirii Renumita\",\n    \"location\": \"Piata Unirii, Colt cu Magheru\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/stations/1",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"stations",
+								"1"
+							]
+						},
+						"description": "Actualizeaza partial o statie. Foloseste StationUpdateDTO."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Station Availability",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/stations/1/availability",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"stations",
+								"1",
+								"availability"
+							]
+						},
+						"description": "Verifica disponibilitatea conectorilor statiei."
+					},
+					"response": []
+				},
+				{
+					"name": "Add Connector to Station",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"type\": \"TYPE-2\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/stations/1/connectors",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"stations",
+								"1",
+								"connectors"
+							]
+						},
+						"description": "Adauga un conector nou la statie. Foloseste ConnectorCreateDTO."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Station Connectors",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/stations/1/connectors",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"stations",
+								"1",
+								"connectors"
+							]
+						},
+						"description": "Returneaza lista conectorilor pentru o statie."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Station Utilization Metrics (v2)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Api-Version",
+								"value": "2"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/stations/1/utilization-metrics",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"stations",
+								"1",
+								"utilization-metrics"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Station Utilization Metrics (WRONG VERSION)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Api-Version",
+								"value": "1"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/stations/1/utilization-metrics",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"stations",
+								"1",
+								"utilization-metrics"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "2. Connectors",
+			"item": [
+				{
+					"name": "Update Connector Status",
+					"request": {
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"status\": \"OCCUPIED\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{baseUrl}}/connectors/1/status",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"connectors",
+								"1",
+								"status"
+							]
+						},
+						"description": "Schimba statusul unui conector (ex: AVAILABLE, OCCUPIED, CHARGING). Foloseste ConnectorStatusUpdateDTO."
+					},
+					"response": []
+				},
+				{
+					"name": "Lock Connector for Maintenance (v2)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "X-Api-Version",
+								"value": "2"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/connectors/1/maintenance-lock",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"connectors",
+								"1",
+								"maintenance-lock"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Lock Connector for Maintenance (MISSING VERSION)",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/connectors/1/maintenance-lock",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"connectors",
+								"1",
+								"maintenance-lock"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8071/station"
+		}
+	]
+}

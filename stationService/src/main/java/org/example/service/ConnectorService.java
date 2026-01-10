@@ -3,13 +3,14 @@ package org.example.service;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.example.client.ReservationClient;
 import org.example.domain.ConnectorDomain;
-import org.example.dto.ConnectorCreateDTO;
-import org.example.dto.ConnectorDTO;
-import org.example.dto.ConnectorStatusUpdateDTO;
+import org.example.dto.*;
 import org.example.entity.ConnectorEntity;
 import org.example.entity.StationAuditEntity;
 import org.example.entity.StationEntity;
+import org.example.entity.enums.ConnectorStatus;
+import org.example.entity.enums.ReservationStatus;
 import org.example.mapper.ConnectorMapper;
 import org.example.repository.ConnectorRepository;
 import org.example.repository.StationAuditRepository;
@@ -35,6 +36,7 @@ public class ConnectorService implements IConnectorService {
     private final StationAuditRepository stationAuditRepository;
     private final ConnectorMapper connectorMapper;
     private final ConnectorDomain connectorDomain;
+    private final ReservationClient reservationClient;
 
     /**
      * {@inheritDoc}
@@ -71,6 +73,31 @@ public class ConnectorService implements IConnectorService {
         ConnectorEntity updatedConnector = connectorRepository.save(connector);
         log.info("Service: Connector {} status updated successfully", connectorId);
         return connectorMapper.toDTO(updatedConnector);
+    }
+
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    @Transactional
+    public ConnectorDTO lockForMaintenance(Long connectorId) {
+        log.info("Service: Attempting to lock connector {} for maintenance", connectorId);
+        
+        List<ReservationDTO> activeReservations;
+        try {
+            activeReservations = reservationClient.searchReservations(connectorId, ReservationStatus.CONFIRMED);
+        } catch (Exception e) {
+            log.error("Failed to check reservations for connector {}: {}", connectorId, e.getMessage());
+            throw new IllegalStateException("Could not verify connector status with reservation service. Please try again later.");
+        }
+        
+        if (!activeReservations.isEmpty()) {
+            log.warn("Service: Cannot lock connector {} for maintenance. Found {} active/upcoming reservations", 
+                    connectorId, activeReservations.size());
+            throw new IllegalStateException("Connector has active or upcoming reservations");
+        }
+
+        return updateConnectorStatus(connectorId, new ConnectorStatusUpdateDTO(ConnectorStatus.OFFLINE));
     }
 
     /**

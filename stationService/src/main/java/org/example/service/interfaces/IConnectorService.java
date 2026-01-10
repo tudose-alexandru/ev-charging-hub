@@ -43,4 +43,14 @@ public interface IConnectorService {
      * @throws jakarta.persistence.EntityNotFoundException if the station is not found
      */
     List<ConnectorDTO> getConnectorsByStation(Long stationId);
+
+    /**
+     * Locks a connector for maintenance if there are no active or upcoming reservations.
+     *
+     * @param connectorId the unique identifier of the connector
+     * @return the updated connector DTO
+     * @throws IllegalStateException if there are pending reservations
+     * @throws jakarta.persistence.EntityNotFoundException if the connector is not found
+     */
+    ConnectorDTO lockForMaintenance(Long connectorId);
 }

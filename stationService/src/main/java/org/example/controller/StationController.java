@@ -72,4 +72,10 @@ public class StationController {
         log.info("Controller: GET /stations/{}/connectors - Getting connectors for station", stationId);
         return ResponseEntity.ok(connectorService.getConnectorsByStation(stationId));
     }
+
+    @GetMapping(value = "/{id}/utilization-metrics", headers = "X-Api-Version=2")
+    public ResponseEntity<UtilizationMetricsDTO> getStationUtilizationMetrics(@PathVariable Long id) {
+        log.info("Controller: GET /stations/{}/utilization-metrics - Getting utilization metrics", id);
+        return ResponseEntity.ok(stationService.getUtilizationMetrics(id));
+    }
 }
