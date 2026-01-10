@@ -24,4 +24,11 @@ public class ConnectorController {
         ConnectorDTO updatedConnector = connectorService.updateConnectorStatus(id, statusUpdateDTO);
         return ResponseEntity.ok(updatedConnector);
     }
+
+    @PutMapping(value = "/{id}/maintenance-lock", headers = "X-Api-Version=2")
+    public ResponseEntity<ConnectorDTO> lockForMaintenance(@PathVariable Long id) {
+        log.info("Controller: PUT /connectors/{}/maintenance-lock - Locking connector for maintenance", id);
+        ConnectorDTO updatedConnector = connectorService.lockForMaintenance(id);
+        return ResponseEntity.ok(updatedConnector);
+    }
 }

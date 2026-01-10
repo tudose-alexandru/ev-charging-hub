@@ -1,9 +1,6 @@
 package org.example.service.interfaces;
 
-import org.example.dto.StationAvailabilityDTO;
-import org.example.dto.StationCreateDTO;
-import org.example.dto.StationDTO;
-import org.example.dto.StationUpdateDTO;
+import org.example.dto.*;
 
 import java.util.List;
 
@@ -58,4 +55,13 @@ public interface IStationService {
      * @throws jakarta.persistence.EntityNotFoundException if the station is not found
      */
     StationAvailabilityDTO getStationAvailability(Long id);
+
+    /**
+     * Calculates utilization metrics for a specific station by aggregating billing data.
+     *
+     * @param id the unique identifier of the station
+     * @return the utilization metrics DTO
+     * @throws jakarta.persistence.EntityNotFoundException if the station is not found
+     */
+    UtilizationMetricsDTO getUtilizationMetrics(Long id);
 }

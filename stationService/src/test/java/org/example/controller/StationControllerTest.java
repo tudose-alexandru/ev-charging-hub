@@ -82,4 +82,28 @@ class StationControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.name").value("Station 1"));
     }
+
+    @Test
+    void getStationUtilizationMetrics_WithCorrectVersion_ShouldReturnMetrics() throws Exception {
+        Long id = 1L;
+        UtilizationMetricsDTO metricsDTO = UtilizationMetricsDTO.builder()
+                .stationId(id)
+                .totalSessionHours(10.5)
+                .build();
+
+        when(stationService.getUtilizationMetrics(id)).thenReturn(metricsDTO);
+
+        mockMvc.perform(get("/stations/{id}/utilization-metrics", id)
+                        .header("X-Api-Version", "2"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.stationId").value(id))
+                .andExpect(jsonPath("$.totalSessionHours").value(10.5));
+    }
+
+    @Test
+    void getStationUtilizationMetrics_WithoutVersion_ShouldReturnNotFound() throws Exception {
+        Long id = 1L;
+        mockMvc.perform(get("/stations/{id}/utilization-metrics", id))
+                .andExpect(status().isNotFound());
+    }
 }

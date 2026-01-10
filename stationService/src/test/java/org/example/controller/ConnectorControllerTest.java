@@ -17,6 +17,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -47,5 +48,25 @@ class ConnectorControllerTest {
                         .content(objectMapper.writeValueAsString(updateDTO)))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.status").value("IN_USE"));
+    }
+
+    @Test
+    void lockForMaintenance_WithCorrectVersion_ShouldReturnUpdatedConnector() throws Exception {
+        Long id = 1L;
+        ConnectorDTO responseDTO = ConnectorDTO.builder().id(id).status(ConnectorStatus.OFFLINE).build();
+
+        when(connectorService.lockForMaintenance(id)).thenReturn(responseDTO);
+
+        mockMvc.perform(put("/connectors/{id}/maintenance-lock", id)
+                        .header("X-Api-Version", "2"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("OFFLINE"));
+    }
+
+    @Test
+    void lockForMaintenance_WithoutVersion_ShouldReturnNotFound() throws Exception {
+        Long id = 1L;
+        mockMvc.perform(put("/connectors/{id}/maintenance-lock", id))
+                .andExpect(status().isNotFound());
     }
 }

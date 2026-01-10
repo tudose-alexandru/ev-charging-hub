@@ -70,7 +70,11 @@ public class GlobalExceptionHandler {
         body.put("timestamp", OffsetDateTime.now());
         body.put("status", 500);
         body.put("error", "Internal Server Error");
-        body.put("message", "An unexpected error occurred");
+        String message = ex.getMessage();
+        if (message != null && message.contains("JDBC exception")) {
+            message = "Database error occurred. Please try again later.";
+        }
+        body.put("message", message != null ? message : "An unexpected error occurred");
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(body);
     }
 }
