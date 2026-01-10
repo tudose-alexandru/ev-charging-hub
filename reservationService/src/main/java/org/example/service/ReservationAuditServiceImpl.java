@@ -30,7 +30,7 @@ public class ReservationAuditServiceImpl implements ReservationAuditService {
         ReservationAuditEntity entity = reservationAuditDomain.create(reservationId, oldStatus, newStatus);
 
         reservationAuditRepository.save(entity);
-        log.debug("Service: Audit record saved for Reservation ID: {}", reservationId);
+        log.info("AUDIT: Reservation ID {} status changed from {} to {}", reservationId, oldStatus, newStatus);
     }
 
     @Override

@@ -56,7 +56,8 @@ public class PaymentService implements IPaymentService {
         attempt = paymentAttemptRepository.save(attempt);
         invoiceRepository.save(invoice);
 
-        log.info("Payment successful for invoice ID: {}, attempt ID: {}", invoiceId, attempt.getId());
+        log.info("PAYMENT_AUDIT: Successful payment for invoice ID: {}, provider: {}, amount: {}, attempt ID: {}", 
+                 invoiceId, provider, amount, attempt.getId());
         return attempt;
     }
 }
