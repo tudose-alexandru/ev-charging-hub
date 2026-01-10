@@ -11,6 +11,15 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = "pricing_rule")
+@NamedStoredProcedureQuery(
+    name = "PricingRule.findByConnectorTypeAndHour",
+    procedureName = "get_pricing_rule",
+    resultClasses = PricingRule.class,
+    parameters = {
+        @StoredProcedureParameter(mode = ParameterMode.IN, type = String.class, name = "p_connector_type"),
+        @StoredProcedureParameter(mode = ParameterMode.IN, type = Short.class, name = "p_hour")
+    }
+)
 public class PricingRule {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

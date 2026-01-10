@@ -65,3 +65,18 @@ CREATE TABLE payment_attempt
 CREATE INDEX idx_session_status ON session (status);
 CREATE INDEX idx_invoice_status ON invoice (status);
 CREATE INDEX idx_payment_status ON payment_attempt (status);
+
+CREATE OR REPLACE FUNCTION get_pricing_rule(p_connector_type VARCHAR, p_hour SMALLINT)
+RETURNS TABLE (
+    id BIGINT,
+    connector_type VARCHAR,
+    hour SMALLINT,
+    price_per_kwh NUMERIC
+) AS $$
+BEGIN
+    RETURN QUERY
+    SELECT pr.id, pr.connector_type, pr.hour, pr.price_per_kwh
+    FROM pricing_rule pr
+    WHERE pr.connector_type = p_connector_type AND pr.hour = p_hour;
+END;
+$$ LANGUAGE plpgsql;
