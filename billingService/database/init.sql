@@ -80,3 +80,17 @@ BEGIN
     WHERE pr.connector_type = p_connector_type AND pr.hour = p_hour;
 END;
 $$ LANGUAGE plpgsql;
+
+CREATE OR REPLACE FUNCTION sum_revenue_by_connector_ids(p_connector_ids BIGINT[], OUT p_total_revenue NUMERIC)
+AS $$
+BEGIN
+    SELECT SUM(i.amount)
+    INTO p_total_revenue
+    FROM invoice i
+    JOIN session s ON i.session_id = s.id
+    WHERE s.connector_id = ANY(p_connector_ids)
+      AND i.status = 'PAID';
+
+    p_total_revenue := COALESCE(p_total_revenue, 0);
+END;
+$$ LANGUAGE plpgsql;

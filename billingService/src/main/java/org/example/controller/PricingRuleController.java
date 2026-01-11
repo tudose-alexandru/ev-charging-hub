@@ -16,7 +16,7 @@ import jakarta.validation.Valid;
 @RequiredArgsConstructor
 @Validated
 @Slf4j
-public class PricingController {
+public class PricingRuleController {
 
     private final PricingRuleService pricingRuleService;
     private final PricingRuleMapper pricingRuleMapper;
