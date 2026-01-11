@@ -57,3 +57,15 @@ CREATE INDEX idx_connector_station_id ON connectors(station_id);
 CREATE INDEX idx_connector_status ON connectors(status);
 CREATE INDEX idx_audit_connector_id ON station_audits(connector_id);
 CREATE INDEX idx_audit_station_id ON station_audits(station_id);
+
+-- ============================================================
+-- Seed Data
+-- ============================================================
+INSERT INTO stations (id, name, latitude, longitude, location) 
+VALUES (1, 'Main Station', 45.4642, 9.1900, 'Milan, Italy')
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO connectors (id, station_id, type, status, last_updated)
+VALUES (1, 1, 'Type 2', 'AVAILABLE', NOW()),
+       (2, 1, 'CCS', 'AVAILABLE', NOW())
+ON CONFLICT (id) DO NOTHING;
