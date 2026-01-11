@@ -35,7 +35,6 @@ services:
       reservation-service:
         condition: service_started
 
-
   dev-gatewayserver:
     build: ./gatewayserver
     image: ev-charging-hub/gatewayserver:${GATEWAY_VERSION}
@@ -60,7 +59,6 @@ services:
         condition: service_started
       reservation-service:
         condition: service_started
-
 
   eurekaserver:
     build: ./eurekaserver

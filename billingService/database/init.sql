@@ -103,14 +103,12 @@ $$ LANGUAGE plpgsql;
 -- ============================================================
 -- Seed Data
 -- ============================================================
-INSERT INTO session (id, connector_id, kwh, status, created_at, version)
-VALUES (1, 1, 25.5, 'FINISHED', NOW() - INTERVAL '1 day', 1),
-       (2, 2, 40.0, 'FINISHED', NOW() - INTERVAL '2 days', 1),
-       (3, 1, 15.0, 'FINISHED', NOW() - INTERVAL '3 days', 1)
-ON CONFLICT (id) DO NOTHING;
+INSERT INTO session (connector_id, kwh, status, created_at, version)
+VALUES (1, 25.5, 'CLOSED', NOW() - INTERVAL '1 day', 1),
+       (2, 40.0, 'CLOSED', NOW() - INTERVAL '2 days', 1),
+       (3, 15.0, 'CLOSED', NOW() - INTERVAL '3 days', 1);
 
-INSERT INTO invoice (id, session_id, amount, currency, status, created_at, paid_at, version)
-VALUES (1, 1, 51.00, 'EUR', 'PAID', NOW() - INTERVAL '1 day', NOW() - INTERVAL '23 hours', 1),
-       (2, 2, 80.00, 'EUR', 'PAID', NOW() - INTERVAL '2 days', NOW() - INTERVAL '47 hours', 1),
-       (3, 3, 30.00, 'EUR', 'UNPAID', NOW() - INTERVAL '3 days', NULL, 1)
-ON CONFLICT (id) DO NOTHING;
+INSERT INTO invoice (session_id, amount, currency, status, created_at, paid_at, version)
+VALUES (1, 51.00, 'EUR', 'PAID', NOW() - INTERVAL '1 day', NOW() - INTERVAL '23 hours', 1),
+       (2, 80.00, 'EUR', 'PAID', NOW() - INTERVAL '2 days', NOW() - INTERVAL '47 hours', 1),
+       (3, 30.00, 'EUR', 'OPEN', NOW() - INTERVAL '3 days', NULL, 1);
