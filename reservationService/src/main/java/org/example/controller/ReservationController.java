@@ -81,4 +81,22 @@ public class ReservationController {
         boolean isValid = reservationService.validateTimeslot(validateTimeslotDTO);
         return ResponseEntity.ok(isValid);
     }
+
+    @PostMapping(value = "/validated-booking", headers = "X-Api-Version=2")
+    public ResponseEntity<ReservationDTO> createValidatedBooking(@RequestBody CreateReservationDTO createReservationDTO) {
+        log.info("REST Request (v2) to create validated booking for User: {}, Connector: {}",
+                createReservationDTO.getUserId(), createReservationDTO.getConnectorId());
+
+        ReservationDTO reservation = reservationService.createValidatedBooking(createReservationDTO);
+
+        log.info("REST Response (v2): Created reservation ID: {}", reservation.getId());
+        return ResponseEntity.status(HttpStatus.CREATED).body(reservation);
+    }
+
+    @GetMapping(value = "/user/{id}/eligibility", headers = "X-Api-Version=2")
+    public ResponseEntity<Boolean> checkUserEligibility(@PathVariable Long id) {
+        log.info("REST Request (v2) to check eligibility for User: {}", id);
+        boolean isEligible = reservationService.checkUserEligibility(id);
+        return ResponseEntity.ok(isEligible);
+    }
 }

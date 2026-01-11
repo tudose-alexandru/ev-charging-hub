@@ -1,11 +1,13 @@
 package org.example.service;
 
+import org.example.client.BillingClient;
+import org.example.client.StationClient;
 import org.example.domain.ReservationDomain;
-import org.example.dto.CreateReservationDTO;
-import org.example.dto.ReservationDTO;
-import org.example.dto.ValidateTimeslotDTO;
+import org.example.dto.*;
 import org.example.entity.ReservationEntity;
 import org.example.entity.ReservationHoldEntity;
+import org.example.entity.enums.ConnectorStatus;
+import org.example.entity.enums.InvoiceStatus;
 import org.example.entity.enums.ReservationStatus;
 import org.example.mapper.ReservationMapper;
 import org.example.repository.ReservationHoldRepository;
@@ -17,6 +19,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.Collections;
 import java.util.List;
@@ -34,6 +37,8 @@ class ReservationServiceImplTest {
     @Mock private ReservationMapper reservationMapper;
     @Mock private ReservationAuditService reservationAuditService;
     @Mock private ReservationDomain reservationDomain;
+    @Mock private StationClient stationClient;
+    @Mock private BillingClient billingClient;
 
     @InjectMocks private ReservationServiceImpl service;
 
@@ -155,5 +160,36 @@ class ReservationServiceImplTest {
         
         service.createReservation(dto);
         verify(reservationMapper).toDTO(entity);
+    }
+
+    @Test
+    void checkUserEligibility_ShouldReturnFalse_WhenHasOpenInvoices() {
+        InvoiceDTO unpaidInvoice = InvoiceDTO.builder()
+                .amount(BigDecimal.TEN)
+                .status(InvoiceStatus.OPEN)
+                .build();
+        when(billingClient.listInvoices()).thenReturn(List.of(unpaidInvoice));
+
+        assertFalse(service.checkUserEligibility(1L));
+    }
+
+    @Test
+    void checkUserEligibility_ShouldReturnTrue_WhenNoOpenInvoices() {
+        InvoiceDTO paidInvoice = InvoiceDTO.builder()
+                .amount(BigDecimal.TEN)
+                .status(InvoiceStatus.PAID)
+                .build();
+        when(billingClient.listInvoices()).thenReturn(List.of(paidInvoice));
+
+        assertTrue(service.checkUserEligibility(1L));
+    }
+
+    @Test
+    void createValidatedBooking_ShouldThrow_WhenConnectorOffline() {
+        CreateReservationDTO dto = new CreateReservationDTO(1L, 10L, OffsetDateTime.now(), OffsetDateTime.now().plusHours(1));
+        when(billingClient.listInvoices()).thenReturn(Collections.emptyList());
+        when(stationClient.getConnectorById(10L)).thenReturn(ConnectorDTO.builder().status(ConnectorStatus.OFFLINE).build());
+
+        assertThrows(IllegalStateException.class, () -> service.createValidatedBooking(dto));
     }
 }

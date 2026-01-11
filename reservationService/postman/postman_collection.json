@@ -1,0 +1,415 @@
+{
+	"info": {
+		"_postman_id": "5d43ec28-d3d9-4a67-a2e3-fb791e8e6ee7",
+		"name": "Reservation Service API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49771504",
+		"_collection_link": "https://alexiosif-2005-3224979.postman.co/workspace/Alex-Iosif's-Workspace~5731b6bb-69d7-480a-8adf-678a34736502/collection/49771504-5d43ec28-d3d9-4a67-a2e3-fb791e8e6ee7?action=share&source=collection_link&creator=49771504"
+	},
+	"item": [
+		{
+			"name": "Reservations",
+			"item": [
+				{
+					"name": "Create Reservation (POST /reservations)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": {{userId}},\n    \"connectorId\": {{connectorId}},\n    \"startTs\": \"2025-12-01T10:00:00+02:00\",\n    \"endTs\": \"2025-12-01T11:00:00+02:00\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/reservations",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reservations"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Reservation by ID (GET /reservations/{id})",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/reservations/{{reservationId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reservations",
+								"{{reservationId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search Reservations (GET /reservations)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/reservations?userId={{userId}}&connectorId={{connectorId}}&status=CONFIRMED&startDate=2025-11-01T00:00:00Z&endDate=2025-12-31T23:59:59Z",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reservations"
+							],
+							"query": [
+								{
+									"key": "userId",
+									"value": "{{userId}}",
+									"description": "Opțional: Filtru pe ID utilizator"
+								},
+								{
+									"key": "connectorId",
+									"value": "{{connectorId}}",
+									"description": "Opțional: Filtru pe ID conector"
+								},
+								{
+									"key": "status",
+									"value": "CONFIRMED",
+									"description": "Opțional: Filtru pe status (ex: CONFIRMED, PENDING, CANCELED)"
+								},
+								{
+									"key": "startDate",
+									"value": "2025-11-01T00:00:00Z",
+									"description": "Opțional: Filtru după data de început (ISO 8601)"
+								},
+								{
+									"key": "endDate",
+									"value": "2025-12-31T23:59:59Z",
+									"description": "Opțional: Filtru după data de sfârșit (ISO 8601)"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Validate Timeslot (POST /reservations/validate)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"connectorId\": {{connectorId}},\n    \"startTs\": \"2025-12-01T12:00:00+02:00\",\n    \"endTs\": \"2025-12-01T13:00:00+02:00\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/reservations/validate",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reservations",
+								"validate"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Reservation (DELETE /reservations/{id})",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/reservations/{{reservationId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reservations",
+								"{{reservationId}}"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Reservation Audit",
+			"item": [
+				{
+					"name": "Get Audit History (GET /reservations/{reservationId}/audit)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/reservations/{{reservationId}}/audit",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reservations",
+								"{{reservationId}}",
+								"audit"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Reservation Holds",
+			"item": [
+				{
+					"name": "Create Hold (POST /reservation-holds)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": {{userId}},\n    \"connectorId\": {{connectorId}},\n    \"startTs\": \"2025-12-02T09:00:00+02:00\",\n    \"endTs\": \"2025-12-02T10:00:00+02:00\",\n    \"expiresAt\": \"2025-11-04T16:20:00+02:00\" \n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/reservation-holds",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reservation-holds"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Hold by ID (GET /reservation-holds/{id})",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/reservation-holds/{{reservationHoldId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reservation-holds",
+								"{{reservationHoldId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Holds by User (GET /reservation-holds/user/{userId})",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/reservation-holds/user/{{userId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reservation-holds",
+								"user",
+								"{{userId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Release Hold (DELETE /reservation-holds/{id})",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/reservation-holds/{{reservationHoldId}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reservation-holds",
+								"{{reservationHoldId}}"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cleanup Expired Holds (POST /reservation-holds/cleanup)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/reservation-holds/cleanup",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reservation-holds",
+								"cleanup"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "V2 - Integration",
+			"item": [
+				{
+					"name": "Create Validated Booking (POST /reservations/validated-booking)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-Api-Version",
+								"value": "2"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": {{userId}},\n    \"connectorId\": {{connectorId}},\n    \"startTs\": \"2025-12-05T10:00:00+02:00\",\n    \"endTs\": \"2025-12-05T11:00:00+02:00\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/reservations/validated-booking",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reservations",
+								"validated-booking"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Check User Eligibility (GET /reservations/user/{id}/eligibility)",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-Api-Version",
+								"value": "2"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/reservations/user/{{userId}}/eligibility",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reservations",
+								"user",
+								"{{userId}}",
+								"eligibility"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Validated Booking (MISSING VERSION)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": {{userId}},\n    \"connectorId\": {{connectorId}},\n    \"startTs\": \"2025-12-05T10:00:00+02:00\",\n    \"endTs\": \"2025-12-05T11:00:00+02:00\"\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/reservations/validated-booking",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"reservations",
+								"validated-booking"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8071/reservation"
+		},
+		{
+			"key": "reservationId",
+			"value": "1",
+			"description": "ID-ul unei rezervări existente"
+		},
+		{
+			"key": "reservationHoldId",
+			"value": "101",
+			"description": "ID-ul unei rețineri (hold) existente"
+		},
+		{
+			"key": "userId",
+			"value": "10",
+			"description": "ID-ul unui utilizator"
+		},
+		{
+			"key": "connectorId",
+			"value": "5",
+			"description": "ID-ul unui conector"
+		}
+	]
+}

@@ -75,4 +75,52 @@ class ReservationControllerTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.id").value(1L));
     }
+
+    @Test
+    void createValidatedBooking_WithCorrectVersion_ShouldReturnCreated() throws Exception {
+        CreateReservationDTO createDTO = CreateReservationDTO.builder()
+                .userId(100L)
+                .connectorId(200L)
+                .startTs(OffsetDateTime.now())
+                .endTs(OffsetDateTime.now().plusHours(1))
+                .build();
+
+        ReservationDTO responseDTO = ReservationDTO.builder()
+                .id(1L)
+                .status(ReservationStatus.CONFIRMED)
+                .build();
+
+        when(reservationService.createValidatedBooking(any())).thenReturn(responseDTO);
+
+        mockMvc.perform(post("/reservations/validated-booking")
+                        .header("X-Api-Version", "2")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(createDTO)))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.id").value(1L));
+    }
+
+    @Test
+    void createValidatedBooking_WithoutVersion_ShouldReturnNotFound() throws Exception {
+        mockMvc.perform(post("/reservations/validated-booking")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{}"))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
+    void checkUserEligibility_WithCorrectVersion_ShouldReturnTrue() throws Exception {
+        when(reservationService.checkUserEligibility(100L)).thenReturn(true);
+
+        mockMvc.perform(get("/reservations/user/100/eligibility")
+                        .header("X-Api-Version", "2"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$").value(true));
+    }
+
+    @Test
+    void checkUserEligibility_WithoutVersion_ShouldReturnNotFound() throws Exception {
+        mockMvc.perform(get("/reservations/user/100/eligibility"))
+                .andExpect(status().isNotFound());
+    }
 }

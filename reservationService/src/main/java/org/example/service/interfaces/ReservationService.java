@@ -55,4 +55,20 @@ public interface ReservationService {
      * @return true if the timeslot is available, false otherwise
      */
     boolean validateTimeslot(ValidateTimeslotDTO validateDTO);
+
+    /**
+     * Checks if a user is eligible to make a new reservation.
+     *
+     * @param userId the unique identifier of the user
+     * @return true if the user is eligible, false otherwise
+     */
+    boolean checkUserEligibility(Long userId);
+
+    /**
+     * Creates a new reservation after validating connector availability and user eligibility.
+     *
+     * @param createReservationDTO the data transfer object containing reservation details
+     * @return the created reservation as a DTO
+     */
+    ReservationDTO createValidatedBooking(CreateReservationDTO createReservationDTO);
 }
