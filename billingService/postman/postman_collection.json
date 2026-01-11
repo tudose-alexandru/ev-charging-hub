@@ -68,7 +68,8 @@
           "request": {
             "method": "POST",
             "header": [
-              { "key": "Content-Type", "value": "application/json" }
+              { "key": "Content-Type", "value": "application/json" },
+              { "key":  "X-Client-Region", "value": "ro-ro"}
             ],
             "body": {
               "mode": "raw",
