@@ -44,7 +44,13 @@ public class SessionService implements ISessionService {
     @Override
     public Session initializeFromReservation(Long reservationId) {
         log.info("Initializing session from reservation ID: {}", reservationId);
-        org.example.dto.ReservationDTO reservation = reservationClient.getReservationById(reservationId);
+        org.example.dto.ReservationDTO reservation;
+        try {
+            reservation = reservationClient.getReservationById(reservationId);
+        } catch (Exception e) {
+            log.error("Failed to fetch reservation {} from reservation-service: {}", reservationId, e.getMessage());
+            throw new IllegalArgumentException("Reservation not found with id: " + reservationId);
+        }
         
         Session session = Session.builder()
                 .reservationId(reservation.getId())

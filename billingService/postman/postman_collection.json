@@ -7,318 +7,338 @@
   },
   "item": [
     {
-      "name": "Sessions - Open",
-      "request": {
-        "method": "POST",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"reservationId\": 111,\n  \"connectorId\": 222\n}"
+      "name": "Sessions",
+      "item": [
+        {
+          "name": "Sessions - Open",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reservationId\": 111,\n  \"connectorId\": 222\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/open",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "open"
+              ]
+            }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "{{baseUrl}}/sessions/open",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "sessions",
-            "open"
-          ]
+        {
+          "name": "Sessions - Close & Bill",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"kwh\": 22.5,\n  \"endedAt\": \"2025-01-01T10:15:30Z\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sessions/1/close",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "1",
+                "close"
+              ]
+            }
+          },
+          "response": []
         }
-      },
-      "response": []
+      ]
     },
     {
-      "name": "Sessions - Close & Bill",
-      "request": {
-        "method": "POST",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"kwh\": 22.5,\n  \"endedAt\": \"2025-01-01T10:15:30Z\"\n}"
+      "name": "Pricing Rules & Quotes",
+      "item": [
+        {
+          "name": "Quote - Get Price Quote",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"connectorType\": \"TYPE2\",\n  \"kwh\": 15.0,\n  \"hour\": 10\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/quote",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "quote"
+              ]
+            }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "{{baseUrl}}/sessions/1/close",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "sessions",
-            "1",
-            "close"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Quote - Get Price Quote",
-      "request": {
-        "method": "POST",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"connectorType\": \"TYPE2\",\n  \"kwh\": 15.0,\n  \"hour\": 10\n}"
+        {
+          "name": "Pricing Rules - Create (POST)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"connectorType\": \"TYPE2\",\n  \"hour\": 10,\n  \"pricePerKwh\": 0.35\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pricing-rules",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pricing-rules"
+              ]
+            }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "{{baseUrl}}/quote",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "quote"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Pricing Rules - Create (POST)",
-      "request": {
-        "method": "POST",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"connectorType\": \"TYPE2\",\n  \"hour\": 10,\n  \"pricePerKwh\": 0.35\n}"
+        {
+          "name": "Pricing Rules - Update (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"connectorType\": \"TYPE2\",\n  \"hour\": 12,\n  \"pricePerKwh\": 0.40\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pricing-rules/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pricing-rules",
+                "1"
+              ]
+            }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "{{baseUrl}}/pricing-rules",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "pricing-rules"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Pricing Rules - Update (PUT)",
-      "request": {
-        "method": "PUT",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"connectorType\": \"TYPE2\",\n  \"hour\": 12,\n  \"pricePerKwh\": 0.40\n}"
+        {
+          "name": "Pricing Rules - Patch (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"connectorType\": \"TYPE2\",\n  \"hour\": 13,\n  \"pricePerKwh\": 0.42\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/pricing-rules/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pricing-rules",
+                "1"
+              ]
+            }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "{{baseUrl}}/pricing-rules/1",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "pricing-rules",
-            "1"
-          ]
+        {
+          "name": "Pricing Rules - Delete (DELETE)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pricing-rules/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pricing-rules",
+                "1"
+              ]
+            }
+          },
+          "response": []
         }
-      },
-      "response": []
+      ]
     },
     {
-      "name": "Pricing Rules - Patch (PATCH)",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"connectorType\": \"TYPE2\",\n  \"hour\": 13,\n  \"pricePerKwh\": 0.42\n}"
+      "name": "Invoices",
+      "item": [
+        {
+          "name": "Invoices - List All",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/invoices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "invoices"
+              ]
+            }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "{{baseUrl}}/pricing-rules/1",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "pricing-rules",
-            "1"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Pricing Rules - Delete (DELETE)",
-      "request": {
-        "method": "DELETE",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/pricing-rules/1",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "pricing-rules",
-            "1"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Invoices - List All",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/invoices",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "invoices"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Invoices - Get by ID (with lines)",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/invoices/1",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "invoices",
-            "1"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Invoices - Pay Invoice",
-      "request": {
-        "method": "POST",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"amount\": 22.50,\n  \"provider\": \"Stripe\",\n  \"payload\": \"{}\"\n}"
+        {
+          "name": "Invoices - Get by ID (with lines)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/invoices/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "invoices",
+                "1"
+              ]
+            }
+          },
+          "response": []
         },
-        "url": {
-          "raw": "{{baseUrl}}/invoices/1/pay",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "invoices",
-            "1",
-            "pay"
-          ]
+        {
+          "name": "Invoices - Pay Invoice",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 22.50,\n  \"provider\": \"Stripe\",\n  \"payload\": \"{}\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/invoices/1/pay",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "invoices",
+                "1",
+                "pay"
+              ]
+            }
+          },
+          "response": []
         }
-      },
-      "response": []
+      ]
     },
     {
-      "name": "Sessions - Initialize from Reservation (v2)",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "X-Api-Version",
-            "value": "2"
-          }
-        ],
-        "url": {
-          "raw": "{{baseUrl}}/sessions/initialize-from-reservation/1",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "sessions",
-            "initialize-from-reservation",
-            "1"
-          ]
+      "name": "V2 - Integration & Analytics",
+      "item": [
+        {
+          "name": "Sessions - Initialize from Reservation (v2)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Api-Version",
+                "value": "2"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/initialize-from-reservation/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "initialize-from-reservation",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Analytics - Station Revenue (v2)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Api-Version",
+                "value": "2"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/analytics/stations/1/revenue",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analytics",
+                "stations",
+                "1",
+                "revenue"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sessions - Initialize from Reservation (MISSING VERSION)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sessions/initialize-from-reservation/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sessions",
+                "initialize-from-reservation",
+                "1"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Analytics - Station Revenue (v1 - WRONG VERSION)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Api-Version",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/analytics/stations/1/revenue",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "analytics",
+                "stations",
+                "1",
+                "revenue"
+              ]
+            }
+          },
+          "response": []
         }
-      },
-      "response": []
-    },
-    {
-      "name": "Analytics - Station Revenue (v2)",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "X-Api-Version",
-            "value": "2"
-          }
-        ],
-        "url": {
-          "raw": "{{baseUrl}}/analytics/stations/1/revenue",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "analytics",
-            "stations",
-            "1",
-            "revenue"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Sessions - Initialize from Reservation (MISSING VERSION)",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/sessions/initialize-from-reservation/1",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "sessions",
-            "initialize-from-reservation",
-            "1"
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Analytics - Station Revenue (v1 - WRONG VERSION)",
-      "request": {
-        "method": "GET",
-        "header": [
-          {
-            "key": "X-Api-Version",
-            "value": "1"
-          }
-        ],
-        "url": {
-          "raw": "{{baseUrl}}/analytics/stations/1/revenue",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "analytics",
-            "stations",
-            "1",
-            "revenue"
-          ]
-        }
-      },
-      "response": []
+      ]
     }
   ],
   "variable": [
