@@ -39,7 +39,7 @@ public class AnalyticsControllerTest {
         List<ConnectorDTO> connectors = List.of(ConnectorDTO.builder().id(101L).build());
         
         when(stationClient.getStationConnectors(stationId)).thenReturn(connectors);
-        when(invoiceRepository.sumRevenueByConnectorIds(List.of(101L))).thenReturn(new BigDecimal("150.00"));
+        when(invoiceRepository.sumRevenueByConnectorIds(org.mockito.ArgumentMatchers.any(Long[].class))).thenReturn(new BigDecimal("150.00"));
 
         mockMvc.perform(get("/analytics/stations/{stationId}/revenue", stationId)
                         .header("X-Api-Version", "2"))

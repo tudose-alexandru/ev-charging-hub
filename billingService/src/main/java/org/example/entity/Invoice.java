@@ -15,14 +15,6 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = "invoice")
-@NamedStoredProcedureQuery(
-    name = "Invoice.sumRevenueByConnectorIds",
-    procedureName = "sum_revenue_by_connector_ids",
-    parameters = {
-        @StoredProcedureParameter(mode = ParameterMode.IN, type = Long[].class, name = "p_connector_ids"),
-        @StoredProcedureParameter(mode = ParameterMode.OUT, type = BigDecimal.class, name = "p_total_revenue")
-    }
-)
 public class Invoice {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

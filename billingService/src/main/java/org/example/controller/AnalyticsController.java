@@ -36,7 +36,7 @@ public class AnalyticsController {
 
         BigDecimal totalRevenue = BigDecimal.ZERO;
         if (!connectorIds.isEmpty()) {
-            totalRevenue = invoiceRepository.sumRevenueByConnectorIds(connectorIds);
+            totalRevenue = invoiceRepository.sumRevenueByConnectorIds(connectorIds.toArray(new Long[0]));
             if (totalRevenue == null) {
                 totalRevenue = BigDecimal.ZERO;
             }

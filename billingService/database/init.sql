@@ -7,6 +7,8 @@ DROP TABLE IF EXISTS invoice_line CASCADE;
 DROP TABLE IF EXISTS invoice CASCADE;
 DROP TABLE IF EXISTS session CASCADE;
 DROP TABLE IF EXISTS pricing_rule CASCADE;
+DROP FUNCTION IF EXISTS get_pricing_rule(VARCHAR, SMALLINT);
+DROP FUNCTION IF EXISTS sum_revenue_by_connector_ids(BIGINT[]);
 
 CREATE TABLE pricing_rule
 (
@@ -81,17 +83,20 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-CREATE OR REPLACE FUNCTION sum_revenue_by_connector_ids(p_connector_ids BIGINT[], OUT p_total_revenue NUMERIC)
+CREATE OR REPLACE FUNCTION sum_revenue_by_connector_ids(p_connector_ids BIGINT[])
+RETURNS NUMERIC
 AS $$
+DECLARE
+    v_total_revenue NUMERIC;
 BEGIN
     SELECT SUM(i.amount)
-    INTO p_total_revenue
+    INTO v_total_revenue
     FROM invoice i
     JOIN session s ON i.session_id = s.id
     WHERE s.connector_id = ANY(p_connector_ids)
       AND i.status = 'PAID';
 
-    p_total_revenue := COALESCE(p_total_revenue, 0);
+    RETURN COALESCE(v_total_revenue, 0);
 END;
 $$ LANGUAGE plpgsql;
 
