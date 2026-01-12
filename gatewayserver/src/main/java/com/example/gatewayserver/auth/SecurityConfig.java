@@ -50,23 +50,23 @@ public class SecurityConfig {
                         .authenticationSuccessHandler(successHandler()))
                 .oauth2Client(Customizer.withDefaults())
                 .authorizeExchange(exchange -> exchange
-                        .pathMatchers(HttpMethod.POST, "/billing/pricing-rules/**").hasRole("ADMIN")
-                        .pathMatchers(HttpMethod.PUT, "/billing/pricing-rules/**").hasRole("ADMIN")
-                        .pathMatchers(HttpMethod.PATCH, "/billing/pricing-rules/**").hasRole("ADMIN")
-                        .pathMatchers(HttpMethod.DELETE, "/billing/pricing-rules/**").hasRole("ADMIN")
-                        .pathMatchers(HttpMethod.GET, "/billing/invoices").hasRole("ADMIN")
-                        .pathMatchers("/billing/**").hasAnyRole("USER","ADMIN")
+                        .pathMatchers(HttpMethod.POST, "/billing/pricing-rules/**").hasAuthority("ADMIN")
+                        .pathMatchers(HttpMethod.PUT, "/billing/pricing-rules/**").hasAuthority("ADMIN")
+                        .pathMatchers(HttpMethod.PATCH, "/billing/pricing-rules/**").hasAuthority("ADMIN")
+                        .pathMatchers(HttpMethod.DELETE, "/billing/pricing-rules/**").hasAuthority("ADMIN")
+                        .pathMatchers(HttpMethod.GET, "/billing/invoices").hasAuthority("ADMIN")
+                        .pathMatchers("/billing/**").hasAnyAuthority("USER","ADMIN")
 
-                        .pathMatchers(HttpMethod.POST, "/station/stations").hasRole("ADMIN")
-                        .pathMatchers(HttpMethod.PATCH, "/station/stations/**").hasRole("ADMIN")
-                        .pathMatchers(HttpMethod.POST, "/station/stations/*/connectors").hasRole("ADMIN")
-                        .pathMatchers(HttpMethod.PATCH, "/station/connectors/*/status").hasRole("ADMIN")
-                        .pathMatchers("/station/**").hasAnyRole("USER", "ADMIN")
+                        .pathMatchers(HttpMethod.POST, "/station/stations").hasAuthority("ADMIN")
+                        .pathMatchers(HttpMethod.PATCH, "/station/stations/**").hasAuthority("ADMIN")
+                        .pathMatchers(HttpMethod.POST, "/station/stations/*/connectors").hasAuthority("ADMIN")
+                        .pathMatchers(HttpMethod.PATCH, "/station/connectors/*/status").hasAuthority("ADMIN")
+                        .pathMatchers("/station/**").hasAnyAuthority("USER", "ADMIN")
 
-                        .pathMatchers(HttpMethod.GET, "/reservation/reservations/*/audit").hasRole("ADMIN")
-                        .pathMatchers(HttpMethod.POST, "/reservation/reservation-holds/cleanup").hasRole("ADMIN")
-                        .pathMatchers("/reservations/**").hasAnyRole("USER","ADMIN")
-                        .pathMatchers("/reservation-holds/**").hasAnyRole("USER","ADMIN")
+                        .pathMatchers(HttpMethod.GET, "/reservation/reservations/*/audit").hasAuthority("ADMIN")
+                        .pathMatchers(HttpMethod.POST, "/reservation/reservation-holds/cleanup").hasAuthority("ADMIN")
+                        .pathMatchers("/reservations/**").hasAnyAuthority("USER","ADMIN")
+                        .pathMatchers("/reservation-holds/**").hasAnyAuthority("USER","ADMIN")
 
                         .anyExchange().authenticated())
                 .csrf(csrf -> csrf.disable());
@@ -150,14 +150,14 @@ public class SecurityConfig {
 
     private GrantedAuthority mapIamRolesToApplicationRoles(String role) {
         if ("roles/owner".equals(role) || "roles/resourcemanager.projectIamAdmin".equals(role)) {
-            return new SimpleGrantedAuthority("ROLE_ADMIN");
+            return new SimpleGrantedAuthority("ADMIN");
         }
         if ("roles/editor".equals(role)) {
-            return new SimpleGrantedAuthority("ROLE_ADMIN");
+            return new SimpleGrantedAuthority("ADMIN");
         }
         if ("roles/viewer".equals(role)) {
-            return new SimpleGrantedAuthority("ROLE_USER");
+            return new SimpleGrantedAuthority("USER");
         }
-        return new SimpleGrantedAuthority("ROLE_USER");
+        return new SimpleGrantedAuthority("USER");
     }
 }
