@@ -12,7 +12,7 @@ import java.util.List;
  * Provides functionality for creating, cancelling, and searching reservations.
  *
  * @author Alexandru Iosif
- * @version 1.0
+ * @version 2.0
  */
 public interface ReservationService {
 

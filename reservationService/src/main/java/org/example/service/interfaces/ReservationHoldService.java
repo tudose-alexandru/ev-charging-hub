@@ -10,7 +10,7 @@ import java.util.List;
  * A hold is a temporary reservation of a connector before the actual reservation is confirmed.
  *
  * @author Alexandru Iosif
- * @version 1.0
+ * @version 2.0
  */
 public interface ReservationHoldService {
 

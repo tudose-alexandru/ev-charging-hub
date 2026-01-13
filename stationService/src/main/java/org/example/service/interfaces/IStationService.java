@@ -9,7 +9,7 @@ import java.util.List;
  * Handles operations related to charging stations, including creation, updates, and availability.
  *
  * @author Alexandru Tudose
- * @version 1.0
+ * @version 2.0
  */
 public interface IStationService {
 

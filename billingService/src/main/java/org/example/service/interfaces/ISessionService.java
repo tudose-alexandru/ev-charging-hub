@@ -10,7 +10,7 @@ import java.time.OffsetDateTime;
  * Provides methods to initiate and conclude charging events.
  *
  * @author Andrei Priboi
- * @version 1.0
+ * @version 2.0
  */
 public interface ISessionService {
 

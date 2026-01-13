@@ -7,7 +7,7 @@ import java.math.BigDecimal;
  * Provides a way to calculate expected costs before or during a session.
  *
  * @author Andrei Priboi
- * @version 1.0
+ * @version 2.0
  */
 public interface IQuoteService {
 

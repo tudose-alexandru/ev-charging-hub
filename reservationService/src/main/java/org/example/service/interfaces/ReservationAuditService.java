@@ -9,7 +9,7 @@ import java.util.List;
  * Provides auditing capabilities to monitor the history of reservations.
  *
  * @author Alexandru Iosif
- * @version 1.0
+ * @version 2.0
  */
 public interface ReservationAuditService {
 

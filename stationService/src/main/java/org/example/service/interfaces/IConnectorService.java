@@ -11,7 +11,7 @@ import java.util.List;
  * Handles operations related to charging connectors, including addition to stations and status updates.
  *
  * @author Alexandru Tudose
- * @version 1.0
+ * @version 2.0
  */
 public interface IConnectorService {
 

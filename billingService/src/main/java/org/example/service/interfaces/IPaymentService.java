@@ -9,7 +9,7 @@ import java.math.BigDecimal;
  * Connects the internal billing system with external payment providers.
  *
  * @author Andrei Priboi
- * @version 1.0
+ * @version 2.0
  */
 public interface IPaymentService {
 

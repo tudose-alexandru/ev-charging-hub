@@ -9,7 +9,7 @@ import java.math.BigDecimal;
  * Defines the cost per kilowatt-hour based on connector types and time of day.
  *
  * @author Andrei Priboi
- * @version 1.0
+ * @version 2.0
  */
 public interface IPricingRuleService {
 

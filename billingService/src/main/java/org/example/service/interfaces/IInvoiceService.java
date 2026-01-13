@@ -10,7 +10,7 @@ import java.util.List;
  * Handles the generation, retrieval, and cancellation of invoices based on charging sessions.
  *
  * @author Andrei Priboi
- * @version 1.0
+ * @version 2.0
  */
 public interface IInvoiceService {
 
