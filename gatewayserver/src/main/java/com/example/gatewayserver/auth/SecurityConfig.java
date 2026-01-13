@@ -43,30 +43,29 @@ public class SecurityConfig {
     private final String idProject = "ev-charging-hub-480012";
 
     @Bean
-    public SecurityWebFilterChain securityFilterChain(ServerHttpSecurity http){
-
+    public SecurityWebFilterChain securityFilterChain(ServerHttpSecurity http, ReactiveOAuth2UserService<OidcUserRequest, OidcUser> oidcUserService){
         http
                 .oauth2Login(oauth2 -> oauth2
                         .authenticationSuccessHandler(successHandler()))
                 .oauth2Client(Customizer.withDefaults())
                 .authorizeExchange(exchange -> exchange
-                        .pathMatchers(HttpMethod.POST, "/billing/pricing-rules/**").hasAuthority("ADMIN")
-                        .pathMatchers(HttpMethod.PUT, "/billing/pricing-rules/**").hasAuthority("ADMIN")
-                        .pathMatchers(HttpMethod.PATCH, "/billing/pricing-rules/**").hasAuthority("ADMIN")
-                        .pathMatchers(HttpMethod.DELETE, "/billing/pricing-rules/**").hasAuthority("ADMIN")
-                        .pathMatchers(HttpMethod.GET, "/billing/invoices").hasAuthority("ADMIN")
-                        .pathMatchers("/billing/**").hasAnyAuthority("USER","ADMIN")
+                        .pathMatchers(HttpMethod.POST, "/billing/pricing-rules/**").hasRole("ADMIN")
+                        .pathMatchers(HttpMethod.PUT, "/billing/pricing-rules/**").hasRole("ADMIN")
+                        .pathMatchers(HttpMethod.PATCH, "/billing/pricing-rules/**").hasRole("ADMIN")
+                        .pathMatchers(HttpMethod.DELETE, "/billing/pricing-rules/**").hasRole("ADMIN")
+                        .pathMatchers(HttpMethod.GET, "/billing/invoices").hasRole("ADMIN")
+                        .pathMatchers("/billing/**").hasAnyRole("USER","ADMIN")
 
-                        .pathMatchers(HttpMethod.POST, "/station/stations").hasAuthority("ADMIN")
-                        .pathMatchers(HttpMethod.PATCH, "/station/stations/**").hasAuthority("ADMIN")
-                        .pathMatchers(HttpMethod.POST, "/station/stations/*/connectors").hasAuthority("ADMIN")
-                        .pathMatchers(HttpMethod.PATCH, "/station/connectors/*/status").hasAuthority("ADMIN")
-                        .pathMatchers("/station/**").hasAnyAuthority("USER", "ADMIN")
+                        .pathMatchers(HttpMethod.POST, "/station/stations").hasRole("ADMIN")
+                        .pathMatchers(HttpMethod.PATCH, "/station/stations/**").hasRole("ADMIN")
+                        .pathMatchers(HttpMethod.POST, "/station/stations/*/connectors").hasRole("ADMIN")
+                        .pathMatchers(HttpMethod.PATCH, "/station/connectors/*/status").hasRole("ADMIN")
+                        .pathMatchers("/station/**").hasAnyRole("USER", "ADMIN")
 
-                        .pathMatchers(HttpMethod.GET, "/reservation/reservations/*/audit").hasAuthority("ADMIN")
-                        .pathMatchers(HttpMethod.POST, "/reservation/reservation-holds/cleanup").hasAuthority("ADMIN")
-                        .pathMatchers("/reservations/**").hasAnyAuthority("USER","ADMIN")
-                        .pathMatchers("/reservation-holds/**").hasAnyAuthority("USER","ADMIN")
+                        .pathMatchers(HttpMethod.GET, "/reservation/reservations/*/audit").hasRole("ADMIN")
+                        .pathMatchers(HttpMethod.POST, "/reservation/reservation-holds/cleanup").hasRole("ADMIN")
+                        .pathMatchers("/reservations/**").hasAnyRole("USER","ADMIN")
+                        .pathMatchers("/reservation-holds/**").hasAnyRole("USER","ADMIN")
 
                         .anyExchange().authenticated())
                 .csrf(csrf -> csrf.disable());
@@ -76,8 +75,6 @@ public class SecurityConfig {
     @Bean
     public ServerAuthenticationSuccessHandler successHandler() {
         return (webFilterExchange, authentication) -> {
-            System.out.println("Authenticated authorities at success: " + authentication.getAuthorities());
-
             webFilterExchange
                     .getExchange()
                     .getResponse()
@@ -100,20 +97,17 @@ public class SecurityConfig {
             @Override
             public Mono<OidcUser> loadUser(OidcUserRequest userRequest) {
                 return delegate.loadUser(userRequest)
-                        .map(oidcUser -> {
+                        .flatMap(oidcUser -> {
                             Set<GrantedAuthority> mappedAuthorities = new HashSet<>(oidcUser.getAuthorities());
 
-
-                            try {
-                                Set<GrantedAuthority> iamRoles = getIamRoles(userRequest, oidcUser);
-                                mappedAuthorities.addAll(iamRoles);
-                            } catch (GeneralSecurityException | IOException e) {
-                                System.out.println("[IAM] Error while fetching IAM roles: " + e.getMessage());
-                            }
-
-                            System.out.println("Mapped authorities: " + mappedAuthorities);
-
-                            return new DefaultOidcUser(mappedAuthorities, oidcUser.getIdToken(), oidcUser.getUserInfo());
+                            return Mono.fromCallable(() -> getIamRoles(userRequest, oidcUser))
+                                    .map(iamRoles -> {
+                                        mappedAuthorities.addAll(iamRoles);
+                                        return (OidcUser) new DefaultOidcUser(mappedAuthorities, oidcUser.getIdToken(), oidcUser.getUserInfo());
+                                    })
+                                    .onErrorResume(e -> {
+                                        return Mono.just((OidcUser) new DefaultOidcUser(mappedAuthorities, oidcUser.getIdToken(), oidcUser.getUserInfo()));
+                                    });
                         });
             }
         };
@@ -137,27 +131,34 @@ public class SecurityConfig {
         String email = oidcUser.getEmail();
         String identifier = "user:" + email;
 
-        return policy.getBindings().stream()
+        if (policy.getBindings() == null) {
+            return new HashSet<>();
+        }
+
+        Set<GrantedAuthority> roles = policy.getBindings().stream()
                 .filter(binding -> binding.getMembers() != null && binding.getMembers().contains(identifier))
                 .map(Binding::getRole)
-                .peek(role -> {
-                    System.out.println("[IAM] Logged-in user email: " + email);
-                    System.out.println("[IAM] Found role: " + role);
-                })
                 .map(this::mapIamRolesToApplicationRoles)
+                .filter(java.util.Objects::nonNull)
                 .collect(Collectors.toSet());
+
+        if (roles.isEmpty()) {
+            roles.add(new SimpleGrantedAuthority("ROLE_USER"));
+        }
+
+        return roles;
     }
 
     private GrantedAuthority mapIamRolesToApplicationRoles(String role) {
         if ("roles/owner".equals(role) || "roles/resourcemanager.projectIamAdmin".equals(role)) {
-            return new SimpleGrantedAuthority("ADMIN");
+            return new SimpleGrantedAuthority("ROLE_ADMIN");
         }
         if ("roles/editor".equals(role)) {
-            return new SimpleGrantedAuthority("ADMIN");
+            return new SimpleGrantedAuthority("ROLE_ADMIN");
         }
         if ("roles/viewer".equals(role)) {
-            return new SimpleGrantedAuthority("USER");
+            return new SimpleGrantedAuthority("ROLE_USER");
         }
-        return new SimpleGrantedAuthority("USER");
+        return null;
     }
 }
